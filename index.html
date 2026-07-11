@@ -44,7 +44,7 @@
 
     .app {
       min-height: 100vh;
-      padding: 16px 16px 160px;
+      padding: 16px 16px 52px;
     }
 
     .topbar {
@@ -172,6 +172,30 @@
       background: var(--accent-strong);
     }
 
+    .tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 12px 0 8px;
+    }
+
+    .tab-button {
+      height: 29px;
+      border-color: #b8c3d1;
+      background: #f8fafc;
+      color: #526173;
+    }
+
+    .tab-button.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .tab-panel.hidden {
+      display: none;
+    }
+
     .table-shell {
       overflow: auto;
       border: 1px solid var(--line);
@@ -181,6 +205,10 @@
 
     .pms-shell {
       margin-top: 14px;
+    }
+
+    .pms-shell table {
+      min-width: 920px;
     }
 
     .section-title {
@@ -413,6 +441,29 @@
       background: #f7f8fa;
     }
 
+    tr.out-month td {
+      color: #7b8795;
+    }
+
+    tr.week-total td {
+      border-top: 2px solid #95a3b5;
+      border-bottom: 2px solid #c7d0dc;
+      background: #eef3f8 !important;
+      font-weight: 800;
+    }
+
+    .work-table tbody tr.week-total td {
+      border-left: 1px solid var(--line);
+    }
+
+    .work-table tbody tr.week-total td:nth-child(2),
+    .work-table tbody tr.week-total td:nth-child(3),
+    .work-table tbody tr.week-total td:nth-child(7),
+    .work-table tbody tr.week-total td:nth-child(9),
+    .work-table tbody tr.week-total td:nth-child(14) {
+      border-left: 2px solid #95a3b5;
+    }
+
     tr.pending td {
       background: #fff8ed;
     }
@@ -525,6 +576,48 @@
       opacity: 0.55;
     }
 
+    .pms-combo {
+      display: grid;
+      gap: 4px;
+      min-height: 92px;
+    }
+
+    .pms-combo-line {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: center;
+      gap: 4px;
+      min-height: 20px;
+      font-size: 11.5px;
+      line-height: 1.2;
+    }
+
+    .pms-combo-label {
+      color: var(--muted);
+      font-weight: 750;
+      text-align: left;
+    }
+
+    .pms-combo-value {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 3px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pms-combo-value input[type="checkbox"] {
+      width: 13px;
+      height: 13px;
+      min-width: 0;
+      margin: 0;
+    }
+
+    .pms-combo-line.empty {
+      opacity: 0.38;
+    }
+
     .pms-date-cell.assignment-disabled {
       background: #e5e7eb;
     }
@@ -549,6 +642,42 @@
     .pms-date-cell,
     .pms-date-head {
       background: #fff;
+    }
+
+    .pms-week-row td {
+      border-top: 3px solid #6b7c8f;
+      border-bottom: 2px solid #95a3b5;
+      background: #e7eef8;
+      font-weight: 800;
+    }
+
+    .pms-week-row.week-alt td {
+      background: #e9f5f1;
+    }
+
+    .pms-week-row td:first-child {
+      border-left: 5px solid #4f6f9f;
+      color: #24364a;
+    }
+
+    .pms-week-row.week-alt td:first-child {
+      border-left-color: #3f7f68;
+    }
+
+    .pms-week-block-alt .project-cell {
+      background: #f3f8f6;
+    }
+
+    .pms-week-block-alt .pms-date-cell {
+      background: #fbfefd;
+    }
+
+    .pms-week-block-alt .pms-date-cell.assignment-disabled {
+      background: #e3e8e8;
+    }
+
+    .pms-week-block-end td {
+      border-bottom: 3px solid #95a3b5;
     }
 
     .pms-total-cell,
@@ -603,7 +732,7 @@
       font-weight: 750;
     }
 
-    .summary {
+    .status-bar {
       position: fixed;
       left: 0;
       right: 0;
@@ -611,69 +740,15 @@
       z-index: 10;
       border-top: 1px solid var(--line-strong);
       background: rgba(255, 255, 255, 0.97);
-      box-shadow: 0 -10px 24px rgba(31, 41, 51, 0.12);
-      padding: 11px 16px 13px;
+      color: #344658;
+      padding: 8px 16px;
+      line-height: 1.45;
+      box-shadow: 0 -8px 18px rgba(31, 41, 51, 0.08);
       backdrop-filter: blur(8px);
     }
 
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(144px, 1fr));
-      gap: 9px;
-      margin-bottom: 9px;
-    }
-
-    .metric {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 8px 9px;
-      background: #fff;
-      min-height: 58px;
-    }
-
-    .metric-label {
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 650;
-      margin-bottom: 5px;
-    }
-
-    .metric-value {
-      font-size: 16px;
-      font-weight: 780;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .summary-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 11px;
-    }
-
-    .message {
-      color: #344658;
-      line-height: 1.45;
-      min-height: 18px;
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      color: var(--muted);
-      font-size: 11px;
-    }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      min-height: 22px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      padding: 2px 7px;
-      background: #fff;
-      white-space: nowrap;
+    .status-bar:empty {
+      display: none;
     }
 
     .hidden {
@@ -682,7 +757,7 @@
 
     @media (max-width: 980px) {
       .app {
-        padding: 11px 9px 234px;
+        padding: 11px 9px 62px;
       }
 
       .topbar {
@@ -694,10 +769,6 @@
         justify-content: flex-start;
       }
 
-      .summary-bottom {
-        align-items: flex-start;
-        flex-direction: column;
-      }
     }
   </style>
 </head>
@@ -707,7 +778,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-10 00:07</span>
+          <span class="version-stamp">마지막 수정 2026-07-12 00:12</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -720,8 +791,8 @@
           <input id="projectCount" type="number" min="1" max="10" step="1" value="1">
         </div>
         <div class="field">
-          <label for="weekStart">주 시작일</label>
-          <input id="weekStart" type="date">
+          <label for="targetMonth">대상 월</label>
+          <input id="targetMonth" type="month">
         </div>
         <button id="sampleButton" type="button">예시 입력</button>
         <button id="clearButton" type="button">초기화</button>
@@ -729,7 +800,12 @@
       </div>
     </header>
 
-    <section class="table-shell" aria-label="주간 근무시간 계산표">
+    <nav class="tabs" aria-label="보기 전환">
+      <button class="tab-button active" type="button" data-tab="attendance">월간 근태 입력</button>
+      <button class="tab-button" type="button" data-tab="pms">PMS 입력 계산</button>
+    </nav>
+
+    <section id="attendancePanel" class="tab-panel table-shell" aria-label="월간 근무시간 계산표">
       <table class="work-table">
         <colgroup>
           <col style="width: 79px">
@@ -755,7 +831,7 @@
         </colgroup>
         <thead>
           <tr>
-            <th><span class="th-title">일자</span><span class="th-unit">[월/일] <span class="th-help" tabindex="0" data-help="주 시작일을 기준으로 자동 표시되는 날짜입니다.">?</span></span></th>
+            <th><span class="th-title">일자</span><span class="th-unit">[월/일] <span class="th-help" tabindex="0" data-help="대상 월을 포함하는 전체 주 범위로 자동 표시되는 날짜입니다. 월 밖 날짜는 주간 확인에만 사용합니다.">?</span></span></th>
             <th><span class="th-title">근태</span><span class="th-unit">[구분] <span class="th-help" tabindex="0" data-help="출근, 출장, 연차, 반차, 반반차, 휴일, 특근 중 하나를 선택합니다. 공가나 병가는 같은 시간의 연차/반차/반반차로 입력합니다. 외출은 외출 시작시간 칸의 체크박스로 선택합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>출근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 출근시간을 24시간 형식으로 입력합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>퇴근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 퇴근시간을 입력합니다. 자정 이후 새벽 퇴근은 24:00:00~29:59:59 같은 누적 시간이나 00:00:00~05:59:59 같은 일반 시각 모두 입력할 수 있습니다. 일반 시각으로 입력한 새벽 퇴근값은 계산 시 자동으로 24시간을 더합니다.">?</span></span></th>
@@ -778,31 +854,13 @@
           </tr>
         </thead>
         <tbody id="rows"></tbody>
-        <tfoot>
-          <tr>
-            <td colspan="7">주간 합계</td>
-            <td><span id="tableWorkTotal" class="output">0:00</span></td>
-            <td><span id="tableActualOvertimeTotal" class="output">0분</span></td>
-            <td><span id="tableAdjustmentTotal" class="output bad">0분</span></td>
-            <td><span id="tableShortageTotal" class="output bad">0분</span></td>
-            <td><span id="tableOvertimeTotal" class="output">0분</span></td>
-            <td></td>
-            <td></td>
-            <td><span id="tablePmsTotal" class="output">0분</span></td>
-            <td><span id="tablePmsOvertimeTotal" class="output">0분</span></td>
-            <td><span id="tableSpecialTotal" class="output">0분</span></td>
-            <td><span id="tableAttendanceTotal" class="output">0분</span></td>
-            <td><span id="tableIndirectWorkTotal" class="output">0분</span></td>
-            <td><span id="tableLimitNote" class="muted">잔근 한도 12시간</span></td>
-          </tr>
-        </tfoot>
       </table>
     </section>
 
-    <section class="table-shell pms-shell" aria-label="PMS 입력 계산표">
+    <section id="pmsPanel" class="tab-panel table-shell pms-shell hidden" aria-label="PMS 입력 계산표">
       <div class="section-title">
         <h2>PMS 입력 계산</h2>
-        <span>프로젝트별 PMS 근무 배분과 근태/잔근/특근 배정, 공통 간접근무 입력값을 확인하는 영역입니다.</span>
+        <span>월간 참여율 기준으로 PMS 근무를 배분하고, 날짜별 근무/잔근/특근/근태 입력값을 한 번에 확인합니다. 월 밖 날짜는 월간 참여율 집계에서 제외합니다.</span>
       </div>
       <table class="pms-table">
         <thead id="pmsHead"></thead>
@@ -812,42 +870,7 @@
     </section>
   </main>
 
-  <section class="summary" aria-label="주간 요약">
-    <div class="summary-grid">
-      <div class="metric">
-        <div class="metric-label">주간 표준 근무 시간</div>
-        <div id="targetMetric" class="metric-value">0:00</div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">주간 근무시간(근무+근태+간접)</div>
-        <div id="workMetric" class="metric-value">0:00</div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">주간 잔근 합계</div>
-        <div id="overtimeMetric" class="metric-value">0분</div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">PMS 근무+근태+간접</div>
-        <div id="pmsMetric" class="metric-value">0분</div>
-      </div>
-      <div class="metric">
-        <div class="metric-label">PMS 공수 부족</div>
-        <div id="shortageMetric" class="metric-value">0분</div>
-      </div>
-    </div>
-    <div class="summary-bottom">
-      <div id="message" class="message"></div>
-      <div class="legend">
-        <span class="pill">PMS 공수 부족 판정 = PMS 근무+근태+간접근무</span>
-        <span class="pill">잔근은 PMS 공수 부족 0 범위에서 최대화</span>
-        <span class="pill">720분 초과분은 작은 잔근일부터 우선 차감</span>
-        <span class="pill">큰 잔근일은 최대한 보존</span>
-        <span class="pill">특근 신청: 신청 구간 4시간 30분 이상, 인정 240~480분</span>
-        <span class="pill">연한 빨강: 체류시간 8시간 미만</span>
-        <span class="pill">연한 주황: 실제 잔근 1시간 미만</span>
-      </div>
-    </div>
-  </section>
+  <div id="statusBar" class="status-bar" aria-live="polite"></div>
 
   <script>
     "use strict";
@@ -881,14 +904,16 @@
 
     const state = {
       days: [],
+      targetMonth: "",
+      activeTab: "attendance",
       projectCount: 1,
       projectRates: [100],
       pmsAssignments: {
-        attendanceMinutes: Array(7).fill(0),
-        overtimePmsMinutes: Array(7).fill(0),
-        specialMinutes: Array(7).fill(0)
+        attendanceMinutes: [],
+        overtimePmsMinutes: [],
+        specialMinutes: []
       },
-      optimizedMinutes: Array(7).fill(null),
+      optimizedMinutes: [],
       autoOptimizeEnabled: true,
       holidayByDate: new Map(),
       holidayLoadStatus: "idle",
@@ -902,26 +927,9 @@
     const pmsRowsEl = document.querySelector("#pmsRows");
     const pmsFootEl = document.querySelector("#pmsFoot");
     const projectCountEl = document.querySelector("#projectCount");
-    const weekStartEl = document.querySelector("#weekStart");
+    const targetMonthEl = document.querySelector("#targetMonth");
     const optimizeButton = document.querySelector("#optimizeButton");
-    const targetMetric = document.querySelector("#targetMetric");
-    const workMetric = document.querySelector("#workMetric");
-    const pmsMetric = document.querySelector("#pmsMetric");
-    const shortageMetric = document.querySelector("#shortageMetric");
-    const overtimeMetric = document.querySelector("#overtimeMetric");
-    const messageEl = document.querySelector("#message");
-    const tableWorkTotal = document.querySelector("#tableWorkTotal");
-    const tableActualOvertimeTotal = document.querySelector("#tableActualOvertimeTotal");
-    const tableAdjustmentTotal = document.querySelector("#tableAdjustmentTotal");
-    const tableOvertimeTotal = document.querySelector("#tableOvertimeTotal");
-    const tablePmsTotal = document.querySelector("#tablePmsTotal");
-    const tablePmsOvertimeTotal = document.querySelector("#tablePmsOvertimeTotal");
-    const tableAttendanceTotal = document.querySelector("#tableAttendanceTotal");
-    const tableSpecialTotal = document.querySelector("#tableSpecialTotal");
-    const tableIndirectWorkTotal = document.querySelector("#tableIndirectWorkTotal");
-    const tableShortageTotal = document.querySelector("#tableShortageTotal");
-    const tableLimitNote = document.querySelector("#tableLimitNote");
-
+    const statusBarEl = document.querySelector("#statusBar");
     function pad2(value) {
       return String(value).padStart(2, "0");
     }
@@ -935,10 +943,34 @@
       return new Date(year, month - 1, day);
     }
 
+    function localMonthValue(date) {
+      return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}`;
+    }
+
+    function parseMonthValue(value) {
+      if (!value) return new Date();
+      const [year, month] = value.split("-").map(Number);
+      return new Date(year, month - 1, 1);
+    }
+
+    function sameMonth(date, monthDate) {
+      return date.getFullYear() === monthDate.getFullYear()
+        && date.getMonth() === monthDate.getMonth();
+    }
+
     function mondayOf(date) {
       const result = new Date(date);
       const day = result.getDay();
       const diff = day === 0 ? -6 : 1 - day;
+      result.setDate(result.getDate() + diff);
+      result.setHours(0, 0, 0, 0);
+      return result;
+    }
+
+    function sundayOf(date) {
+      const result = new Date(date);
+      const day = result.getDay();
+      const diff = day === 0 ? 0 : 7 - day;
       result.setDate(result.getDate() + diff);
       result.setHours(0, 0, 0, 0);
       return result;
@@ -1034,7 +1066,7 @@
     }
 
     function isLeaveBlockedDay(day, index) {
-      return isWeekendIndex(index) || Boolean(holidayNameForDate(day.date));
+      return isWeekendDay(day.date) || Boolean(holidayNameForDate(day.date));
     }
 
     function clampProjectCount(value) {
@@ -1055,7 +1087,9 @@
 
     function syncPmsAssignments() {
       Object.values(state.pmsAssignments).forEach((assignments) => {
-        for (let index = 0; index < 7; index += 1) {
+        while (assignments.length < state.days.length) assignments.push(0);
+        if (assignments.length > state.days.length) assignments.length = state.days.length;
+        for (let index = 0; index < state.days.length; index += 1) {
           assignments[index] = Math.max(0, Math.min(state.projectCount - 1, Number(assignments[index]) || 0));
         }
       });
@@ -1072,49 +1106,86 @@
       return applyRate(result[kind.key], state.projectRates[projectIndex] ?? 0);
     }
 
-    function assignedProjectTotal(week, key, projectIndex) {
-      return week.days.reduce((sum, result) => (
-        state.pmsAssignments[key][result.index] === projectIndex ? sum + result[key] : sum
-      ), 0);
+    function assignedProjectTotal(results, key, projectIndex, includeFn = null) {
+      return results.reduce((sum, result) => {
+        if (includeFn && !includeFn(result)) return sum;
+        return state.pmsAssignments[key][result.index] === projectIndex ? sum + result[key] : sum;
+      }, 0);
     }
 
-    function buildWorkAllocations(week, projectCount) {
-      const dailyRemaining = week.days.map((result) => result.pmsMinutes);
-      const dailyCurrent = week.days.map((result) => result.attendanceMinutes + result.indirectWorkMinutes);
-      const allocations = Array.from({ length: projectCount }, () => Array(7).fill(0));
+    function isInTargetMonthResult(result) {
+      return Boolean(state.days[result.index]?.inTargetMonth);
+    }
+
+    function monthlyAssignableResults(weeks) {
+      return weeks.flatMap((week) => week.days).filter(isInTargetMonthResult);
+    }
+
+    function monthlyAssignableTargetMinutes(results) {
+      const monthlyTargetMinutes = results.reduce((sum, result) => (
+        sum + (isTargetDay(state.days[result.index], result.index) ? CONFIG.regularMinutes : 0)
+      ), 0);
+      const monthlyIndirectMinutes = results.reduce((sum, result) => sum + result.indirectWorkMinutes, 0);
+      return Math.max(0, monthlyTargetMinutes - monthlyIndirectMinutes);
+    }
+
+    function monthlyProjectTargets(weeks, projectCount) {
+      const results = monthlyAssignableResults(weeks);
+      const assignableTarget = monthlyAssignableTargetMinutes(results);
+      return Array.from({ length: projectCount }, (_, projectIndex) => (
+        applyRate(assignableTarget, state.projectRates[projectIndex] ?? 0)
+      ));
+    }
+
+    function buildMonthlyWorkAllocations(weeks, projectCount) {
+      const results = weeks.flatMap((week) => week.days);
+      const allocations = Array.from({ length: projectCount }, () => Array(state.days.length).fill(0));
+      const monthlyResults = results.filter(isInTargetMonthResult);
+      const projectTargets = monthlyProjectTargets(weeks, projectCount);
       const projectRemaining = Array.from({ length: projectCount }, (_, projectIndex) => {
-        const weeklyTarget = applyRate(Math.max(0, week.targetMinutes - week.indirectWorkMinutes), state.projectRates[projectIndex] ?? 0);
-        const assignedAttendance = assignedProjectTotal(week, "attendanceMinutes", projectIndex);
-        return Math.max(0, weeklyTarget - assignedAttendance);
+        const assignedAttendance = assignedProjectTotal(monthlyResults, "attendanceMinutes", projectIndex);
+        return Math.max(0, projectTargets[projectIndex] - assignedAttendance);
       });
+      const dailyRemaining = results.map((result) => ({
+        result,
+        minutes: result.pmsMinutes,
+        current: result.attendanceMinutes + result.indirectWorkMinutes
+      }));
       let totalRemaining = projectRemaining.reduce((sum, minutes) => sum + minutes, 0);
 
       function pickDay() {
         const candidates = dailyRemaining
-          .map((minutes, dayIndex) => ({ dayIndex, minutes }))
+          .map((item, dayOffset) => ({ ...item, dayOffset }))
           .filter((item) => item.minutes > 0);
-        const underRegular = candidates.filter((item) => dailyCurrent[item.dayIndex] < CONFIG.regularMinutes);
+        const underRegular = candidates.filter((item) => item.current < CONFIG.regularMinutes);
         const pool = underRegular.length ? underRegular : candidates;
         if (!pool.length) return -1;
         pool.sort((a, b) => {
-          const currentDiff = dailyCurrent[a.dayIndex] - dailyCurrent[b.dayIndex];
+          const inMonthDiff = Number(isInTargetMonthResult(b.result)) - Number(isInTargetMonthResult(a.result));
+          if (inMonthDiff !== 0) return inMonthDiff;
+          const currentDiff = a.current - b.current;
           if (currentDiff !== 0) return currentDiff;
           const capacityDiff = b.minutes - a.minutes;
           if (capacityDiff !== 0) return capacityDiff;
-          return a.dayIndex - b.dayIndex;
+          return a.result.index - b.result.index;
         });
-        return pool[0].dayIndex;
+        return pool[0].dayOffset;
       }
 
-      function pickProject(dayIndex) {
+      function pickProject(result) {
+        const inTargetMonth = isInTargetMonthResult(result);
         const candidates = projectRemaining
           .map((minutes, projectIndex) => ({ projectIndex, minutes }))
-          .filter((item) => item.minutes > 0);
+          .filter((item) => inTargetMonth ? item.minutes > 0 : true);
         if (!candidates.length) return -1;
         candidates.sort((a, b) => {
+          if (!inTargetMonth) {
+            const rateDiff = (state.projectRates[a.projectIndex] ?? 0) - (state.projectRates[b.projectIndex] ?? 0);
+            if (rateDiff !== 0) return rateDiff;
+          }
           const rateDiff = (state.projectRates[a.projectIndex] ?? 0) - (state.projectRates[b.projectIndex] ?? 0);
           if (rateDiff !== 0) return rateDiff;
-          const dayLoadDiff = allocations[a.projectIndex][dayIndex] - allocations[b.projectIndex][dayIndex];
+          const dayLoadDiff = allocations[a.projectIndex][result.index] - allocations[b.projectIndex][result.index];
           if (dayLoadDiff !== 0) return dayLoadDiff;
           const remainingDiff = b.minutes - a.minutes;
           if (remainingDiff !== 0) return remainingDiff;
@@ -1124,16 +1195,80 @@
       }
 
       while (totalRemaining > 0) {
-        const dayIndex = pickDay();
-        if (dayIndex < 0) break;
-        const projectIndex = pickProject(dayIndex);
+        const dayOffset = pickDay();
+        if (dayOffset < 0) break;
+        const day = dailyRemaining[dayOffset];
+        const projectIndex = pickProject(day.result);
         if (projectIndex < 0) break;
-        allocations[projectIndex][dayIndex] += 1;
-        projectRemaining[projectIndex] -= 1;
-        dailyRemaining[dayIndex] -= 1;
-        dailyCurrent[dayIndex] += 1;
+        allocations[projectIndex][day.result.index] += 1;
+        if (isInTargetMonthResult(day.result)) projectRemaining[projectIndex] -= 1;
+        day.minutes -= 1;
+        day.current += 1;
         totalRemaining -= 1;
       }
+
+      function allocatedWorkForResult(result) {
+        return allocations.reduce((sum, projectAllocations) => sum + projectAllocations[result.index], 0);
+      }
+
+      function assignedAttendanceForResult(result) {
+        return state.pmsAssignments.attendanceMinutes[result.index] != null ? result.attendanceMinutes : 0;
+      }
+
+      function pickFillProject(result) {
+        const candidates = Array.from({ length: projectCount }, (_, projectIndex) => ({
+          projectIndex,
+          dayLoad: allocations[projectIndex][result.index],
+          rate: state.projectRates[projectIndex] ?? 0
+        }));
+        candidates.sort((a, b) => {
+          const dayLoadDiff = a.dayLoad - b.dayLoad;
+          if (dayLoadDiff !== 0) return dayLoadDiff;
+          const rateDiff = a.rate - b.rate;
+          if (rateDiff !== 0) return rateDiff;
+          return a.projectIndex - b.projectIndex;
+        });
+        return candidates[0]?.projectIndex ?? 0;
+      }
+
+      weeks.forEach((week) => {
+        let weekApplied = week.days.reduce((sum, result) => (
+          sum + allocatedWorkForResult(result) + assignedAttendanceForResult(result)
+        ), 0);
+        let weekShortage = Math.max(0, week.targetMinutes - weekApplied);
+        if (weekShortage <= 0) return;
+
+        const fillDays = week.days.map((result) => {
+          const item = dailyRemaining.find((day) => day.result.index === result.index);
+          return {
+            result,
+            item,
+            available: item?.minutes || 0
+          };
+        }).filter((day) => day.available > 0);
+
+        while (weekShortage > 0 && fillDays.length) {
+          fillDays.sort((a, b) => {
+            const outMonthDiff = Number(!isInTargetMonthResult(b.result)) - Number(!isInTargetMonthResult(a.result));
+            if (outMonthDiff !== 0) return outMonthDiff;
+            const currentDiff = (a.item?.current || 0) - (b.item?.current || 0);
+            if (currentDiff !== 0) return currentDiff;
+            return a.result.index - b.result.index;
+          });
+          const day = fillDays[0];
+          if (!day.item || day.item.minutes <= 0) {
+            fillDays.shift();
+            continue;
+          }
+          const projectIndex = pickFillProject(day.result);
+          allocations[projectIndex][day.result.index] += 1;
+          day.item.minutes -= 1;
+          day.item.current += 1;
+          day.available -= 1;
+          weekShortage -= 1;
+          if (day.available <= 0) fillDays.shift();
+        }
+      });
 
       return allocations;
     }
@@ -1202,20 +1337,27 @@
       return fallback.applicationMinutes;
     }
 
+    function isWeekendDay(dateValue) {
+      const date = typeof dateValue === "string" ? parseDateValue(dateValue) : dateValue;
+      const day = date.getDay();
+      return day === 0 || day === 6;
+    }
+
     function isWeekendIndex(index) {
-      return index >= 5;
+      const day = state.days[index];
+      return day ? isWeekendDay(day.date) : index % 7 >= 5;
     }
 
     function isTargetDay(day, index) {
-      return !isWeekendIndex(index) && day.workType !== "휴일" && !holidayNameForDate(day.date);
+      return !isWeekendDay(day.date) && day.workType !== "휴일" && !holidayNameForDate(day.date);
     }
 
     function holidayNameForDate(dateValue) {
       return state.holidayByDate.get(dateValue)?.name || "";
     }
 
-    function weekYears(monday) {
-      return [...new Set(Array.from({ length: 7 }, (_, index) => addDays(monday, index).getFullYear()))];
+    function displayedYears() {
+      return [...new Set(state.days.map((day) => parseDateValue(day.date).getFullYear()))];
     }
 
     function normalizeHoliday(item) {
@@ -1254,10 +1396,10 @@
         day.outingEnabled = false;
         day.adjustmentMinutes = 0;
       });
-      state.optimizedMinutes = Array(7).fill(null);
+      state.optimizedMinutes = Array(state.days.length).fill(null);
     }
 
-    async function loadHolidaysForWeek(monday) {
+    async function loadHolidaysForDisplayedRange() {
       const requestId = state.holidayRequestId + 1;
       state.holidayRequestId = requestId;
       state.holidayLoadStatus = "loading";
@@ -1265,7 +1407,7 @@
       render();
 
       try {
-        const holidaysByYear = await Promise.all(weekYears(monday).map(fetchPublicHolidays));
+        const holidaysByYear = await Promise.all(displayedYears().map(fetchPublicHolidays));
         if (requestId !== state.holidayRequestId) return;
         state.holidayByDate = new Map(
           holidaysByYear
@@ -1283,11 +1425,13 @@
     }
 
     function buildDefaultDay(date, index) {
+      const weekend = isWeekendDay(date);
       return {
         date: localDateValue(date),
-        workType: isWeekendIndex(index) ? "휴일" : "출근",
-        start: isWeekendIndex(index) ? "" : "08:00",
-        end: isWeekendIndex(index) ? "" : "18:00",
+        inTargetMonth: state.targetMonth ? sameMonth(date, parseMonthValue(state.targetMonth)) : true,
+        workType: weekend ? "휴일" : "출근",
+        start: weekend ? "" : "08:00",
+        end: weekend ? "" : "18:00",
         nonWorkMinutes: 0,
         outingEnabled: false,
         outingStart: "",
@@ -1296,15 +1440,21 @@
       };
     }
 
-    function setWeek(date) {
-      const monday = mondayOf(date);
-      weekStartEl.value = localDateValue(monday);
-      state.days = Array.from({ length: 7 }, (_, index) => buildDefaultDay(addDays(monday, index), index));
-      state.optimizedMinutes = Array(7).fill(null);
+    function setMonth(date) {
+      const month = new Date(date.getFullYear(), date.getMonth(), 1);
+      const monthEnd = new Date(date.getFullYear(), date.getMonth() + 1, 0);
+      const displayStart = mondayOf(month);
+      const displayEnd = sundayOf(monthEnd);
+      const dayCount = Math.round((displayEnd - displayStart) / CONFIG.dayMs) + 1;
+      state.targetMonth = localMonthValue(month);
+      targetMonthEl.value = state.targetMonth;
+      state.days = Array.from({ length: dayCount }, (_, index) => buildDefaultDay(addDays(displayStart, index), index));
+      state.optimizedMinutes = Array(state.days.length).fill(null);
+      syncPmsAssignments();
       state.holidayByDate = new Map();
       state.holidayLoadStatus = "idle";
       render();
-      loadHolidaysForWeek(monday);
+      loadHolidaysForDisplayedRange();
     }
 
     function calculateDay(day, index, overrideRequestMinutes = null) {
@@ -1463,15 +1613,16 @@
       return base;
     }
 
-    function calculateWeek(requestPlan = null) {
-      const days = state.days.map((day, index) => calculateDay(day, index, requestPlan ? requestPlan[index] : null));
-      const targetMinutes = days.reduce((sum, result, index) => sum + (isTargetDay(state.days[index], index) ? CONFIG.regularMinutes : 0), 0);
+    function calculateWeek(dayItems, requestPlan = null) {
+      const sourceDays = dayItems || state.days;
+      const days = sourceDays.map((day) => calculateDay(day, day.index, requestPlan ? requestPlan[day.index] : null));
+      const targetMinutes = days.reduce((sum, result) => sum + (isTargetDay(state.days[result.index], result.index) ? CONFIG.regularMinutes : 0), 0);
       const workMinutes = days.reduce((sum, result) => sum + roundPmsMinutes(result.workSeconds), 0);
       const pmsAppliedMinutes = days.reduce((sum, result) => sum + result.pmsMinutes + result.attendanceMinutes + result.indirectWorkMinutes, 0);
       const overtimeMinutes = days.reduce((sum, result) => sum + result.overtimePmsMinutes, 0);
       const standardWorkMinutes = Math.max(0, workMinutes - overtimeMinutes);
       const actualOvertimeMinutes = roundPmsMinutes(days.reduce((sum, result) => sum + result.actualOvertimeSeconds, 0));
-      const adjustmentMinutes = state.days.reduce((sum, day) => sum + (Number(day.adjustmentMinutes) || 0), 0);
+      const adjustmentMinutes = days.reduce((sum, result) => sum + (Number(state.days[result.index].adjustmentMinutes) || 0), 0);
       const pmsWorkMinutes = days.reduce((sum, result) => sum + result.pmsMinutes, 0);
       const attendanceMinutes = days.reduce((sum, result) => sum + result.attendanceMinutes, 0);
       const specialMinutes = days.reduce((sum, result) => sum + result.specialMinutes, 0);
@@ -1493,6 +1644,64 @@
         indirectWorkMinutes,
         shortageImpactMinutes,
         shortageMinutes
+      };
+    }
+
+    function weekDayGroups() {
+      const groups = [];
+      for (let index = 0; index < state.days.length; index += 7) {
+        groups.push(state.days.slice(index, index + 7).map((day, offset) => ({
+          ...day,
+          index: index + offset
+        })));
+      }
+      return groups;
+    }
+
+    function calculateWeeks(requestPlan = null) {
+      return weekDayGroups().map((days) => calculateWeek(days, requestPlan));
+    }
+
+    function sumWeeks(weeks, filterFn = null) {
+      const days = weeks.flatMap((week) => week.days).filter((result) => !filterFn || filterFn(result));
+      const targetMinutes = days.reduce((sum, result) => sum + (isTargetDay(state.days[result.index], result.index) ? CONFIG.regularMinutes : 0), 0);
+      const workMinutes = days.reduce((sum, result) => sum + roundPmsMinutes(result.workSeconds), 0);
+      const pmsAppliedMinutes = days.reduce((sum, result) => sum + result.pmsMinutes + result.attendanceMinutes + result.indirectWorkMinutes, 0);
+      const overtimeMinutes = days.reduce((sum, result) => sum + result.overtimePmsMinutes, 0);
+      const standardWorkMinutes = Math.max(0, workMinutes - overtimeMinutes);
+      const actualOvertimeMinutes = roundPmsMinutes(days.reduce((sum, result) => sum + result.actualOvertimeSeconds, 0));
+      const adjustmentMinutes = days.reduce((sum, result) => sum + (Number(state.days[result.index].adjustmentMinutes) || 0), 0);
+      const pmsWorkMinutes = days.reduce((sum, result) => sum + result.pmsMinutes, 0);
+      const attendanceMinutes = days.reduce((sum, result) => sum + result.attendanceMinutes, 0);
+      const specialMinutes = days.reduce((sum, result) => sum + result.specialMinutes, 0);
+      const indirectWorkMinutes = days.reduce((sum, result) => sum + result.indirectWorkMinutes, 0);
+      const shortageImpactMinutes = days.reduce((sum, result) => sum + result.shortageImpactMinutes, 0);
+      const shortageMinutes = Math.max(0, targetMinutes - pmsAppliedMinutes);
+      return {
+        days,
+        weeks,
+        targetMinutes,
+        workMinutes,
+        standardWorkMinutes,
+        pmsAppliedMinutes,
+        pmsWorkMinutes,
+        overtimeMinutes,
+        actualOvertimeMinutes,
+        adjustmentMinutes,
+        attendanceMinutes,
+        specialMinutes,
+        indirectWorkMinutes,
+        shortageImpactMinutes,
+        shortageMinutes
+      };
+    }
+
+    function calculateMonth(requestPlan = null) {
+      const weeks = calculateWeeks(requestPlan);
+      return {
+        all: sumWeeks(weeks),
+        month: sumWeeks(weeks, (result) => state.days[result.index].inTargetMonth),
+        weeks
       };
     }
 
@@ -1540,10 +1749,10 @@
       }, null).values;
     }
 
-    function buildOptimizedPlan() {
-      const maxWeek = calculateWeek();
+    function buildOptimizedWeekPlan(dayItems) {
+      const maxWeek = calculateWeek(dayItems);
       const plan = reducePlanToWeeklyOvertimeLimit(maxWeek.days.map((day) => day.maxRequestMinutes));
-      let week = calculateWeek(plan);
+      let week = calculateWeek(dayItems, planByWeek(dayItems, plan));
 
       while (week.shortageMinutes > 0) {
         let best = null;
@@ -1556,7 +1765,7 @@
           if (candidate > 0 && candidate < CONFIG.minOvertimeRequestMinutes) continue;
           const trial = [...plan];
           trial[index] = candidate;
-          const trialWeek = calculateWeek(trial);
+          const trialWeek = calculateWeek(dayItems, planByWeek(dayItems, trial));
           const shortageGain = week.shortageMinutes - trialWeek.shortageMinutes;
           const overtimeLoss = current - candidate;
           if (shortageGain <= 0) continue;
@@ -1573,22 +1782,68 @@
       return plan;
     }
 
+    function planByWeek(dayItems, weekPlan) {
+      const plan = [];
+      dayItems.forEach((day, index) => {
+        plan[day.index] = weekPlan[index];
+      });
+      return plan;
+    }
+
+    function buildOptimizedPlan() {
+      const plan = Array(state.days.length).fill(0);
+      weekDayGroups().forEach((dayItems) => {
+        const weekPlan = buildOptimizedWeekPlan(dayItems);
+        dayItems.forEach((day, index) => {
+          plan[day.index] = weekPlan[index];
+        });
+      });
+      return plan;
+    }
+
     function toggleAutoOptimize() {
       state.autoOptimizeEnabled = !state.autoOptimizeEnabled;
-      state.optimizedMinutes = Array(7).fill(null);
+      state.optimizedMinutes = Array(state.days.length).fill(null);
       render();
     }
 
     function classForWorkType(type, index, result) {
       const classes = [];
-      if (type === "휴일") return "holiday";
+      if (!state.days[index]?.inTargetMonth) classes.push("out-month");
+      if (type === "휴일") classes.push("holiday");
       if (isWeekendIndex(index)) classes.push("weekend");
       return classes.join(" ");
     }
 
-    function renderRows(results) {
+    function weekTotalRow(week, weekIndex) {
+      const overtimeWithinLimit = week.overtimeMinutes <= CONFIG.weeklyOvertimeLimitMinutes;
+      const weeklyWorkWithIndirect = week.pmsWorkMinutes + week.attendanceMinutes + week.indirectWorkMinutes;
+      const weeklyWorkMet = weeklyWorkWithIndirect >= week.targetMinutes;
+      return `
+        <tr class="week-total">
+          <td colspan="7">${weekIndex + 1}주 합계 - <span class="muted">주간 표준 근무 시간 ${formatHoursMinutes(week.targetMinutes)}</span> / <span class="${weeklyWorkMet ? "muted" : "bad"}">주간 근무시간 ${formatHoursMinutes(weeklyWorkWithIndirect)}</span></td>
+          <td><span class="output">${formatHoursMinutes(week.workMinutes)}</span></td>
+          <td><span class="output">${formatMinutes(week.actualOvertimeMinutes)}</span></td>
+          <td><span class="output bad">${formatMinutes(week.adjustmentMinutes)}</span></td>
+          <td><span class="output bad">${formatMinutes(week.shortageImpactMinutes)}</span></td>
+          <td><span class="output ${overtimeWithinLimit ? "good" : "bad"}">${formatMinutes(week.overtimeMinutes)}</span></td>
+          <td></td>
+          <td></td>
+          <td><span class="output">${formatMinutes(week.pmsWorkMinutes)}</span></td>
+          <td><span class="output">${formatMinutes(week.overtimeMinutes)}</span></td>
+          <td><span class="output">${formatMinutes(week.specialMinutes)}</span></td>
+          <td><span class="output">${formatMinutes(week.attendanceMinutes)}</span></td>
+          <td><span class="output">${formatMinutes(week.indirectWorkMinutes)}</span></td>
+          <td><span class="muted">PMS 근무+근태+간접근무=${formatMinutes(week.pmsWorkMinutes + week.attendanceMinutes + week.indirectWorkMinutes)}</span></td>
+        </tr>
+      `;
+    }
+
+    function renderRows(weeks) {
       rowsEl.innerHTML = "";
-      results.forEach((result, index) => {
+      weeks.forEach((week, weekIndex) => {
+        week.days.forEach((result) => {
+        const index = result.index;
         const day = state.days[index];
         const date = parseDateValue(day.date);
         const tr = document.createElement("tr");
@@ -1651,6 +1906,8 @@
           <td><span class="muted">${result.note.join(", ")}</span></td>
         `;
         rowsEl.appendChild(tr);
+        });
+        rowsEl.insertAdjacentHTML("beforeend", weekTotalRow(week, weekIndex));
       });
     }
 
@@ -1659,170 +1916,187 @@
       return day.workType === "휴일" && result.specialMinutes <= 0;
     }
 
-    function renderPmsInputTable(week) {
+    function renderPmsInputTable(weeks) {
       const projectCount = clampProjectCount(state.projectCount);
       state.projectCount = projectCount;
       syncProjectRates();
       syncPmsAssignments();
 
-      const dateHeaders = week.days.map((result) => {
-        const day = state.days[result.index];
-        const date = parseDateValue(day.date);
-        return `<th class="pms-date-head">${date.getMonth() + 1}/${date.getDate()}<span class="th-unit">${CONFIG.weekdays[date.getDay()]}</span></th>`;
-      }).join("");
+      const allResults = weeks.flatMap((week) => week.days);
+
       const pmsTable = pmsHeadEl.closest("table");
       pmsTable.style.minWidth = "920px";
-      const workAllocations = buildWorkAllocations(week, projectCount);
+      const workAllocations = buildMonthlyWorkAllocations(weeks, projectCount);
 
-      pmsHeadEl.innerHTML = `
-        <tr>
-          <th class="pms-project-head">프로젝트</th>
-          <th class="pms-kind-head">구분</th>
-          ${dateHeaders}
-          <th class="pms-total-head">합계<span class="th-unit">[분]</span></th>
-        </tr>
-      `;
+      pmsHeadEl.innerHTML = "";
 
-      const kinds = [
-        { key: "pmsMinutes", label: "근무", distribution: "work" },
-        { key: "overtimePmsMinutes", label: "잔근", distribution: "assign" },
-        { key: "specialMinutes", label: "특근", distribution: "assign" },
-        { key: "attendanceMinutes", label: "근태", distribution: "assign" }
+      const assignKinds = [
+        { key: "overtimePmsMinutes", label: "잔근" },
+        { key: "specialMinutes", label: "특근" },
+        { key: "attendanceMinutes", label: "근태" }
       ];
 
-      const indirectWorkRow = `
-        <tr class="pms-project-row pms-project-start pms-project-end">
+      function assignmentLine(result, kind, projectIndex) {
+        const dayIndex = result.index;
+        const holidayWithoutSpecialWork = isHolidayWithoutSpecialWork(result);
+        const sourceMinutes = holidayWithoutSpecialWork ? 0 : result[kind.key];
+        const disabled = holidayWithoutSpecialWork || sourceMinutes <= 0;
+        const checked = !disabled && state.pmsAssignments[kind.key][dayIndex] === projectIndex;
+        return `
+          <div class="pms-combo-line ${checked && sourceMinutes > 0 ? "" : "empty"}">
+            <span class="pms-combo-label">${kind.label}</span>
+            <label class="pms-combo-value ${disabled ? "disabled" : ""}">
+              <input type="checkbox" data-pms-assign-kind="${kind.key}" data-pms-assign-day="${dayIndex}" data-pms-assign-project="${projectIndex}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}>
+              <span>${checked ? formatMinutes(sourceMinutes) : formatMinutes(0)}</span>
+            </label>
+          </div>
+        `;
+      }
+
+      function weekBlockClass(weekIndex) {
+        return weekIndex % 2 === 1 ? "pms-week-block-alt" : "";
+      }
+
+      function renderWeekHeader(week, weekIndex) {
+        const first = parseDateValue(state.days[week.days[0].index].date);
+        const last = parseDateValue(state.days[week.days[week.days.length - 1].index].date);
+        const weeklyPmsAppliedMinutes = week.days.reduce((sum, result) => {
+          const workMinutes = Array.from({ length: projectCount }, (_, projectIndex) => (
+            workAllocations[projectIndex][result.index]
+          )).reduce((workSum, minutes) => workSum + minutes, 0);
+          const attendanceMinutes = Array.from({ length: projectCount }, (_, projectIndex) => (
+            state.pmsAssignments.attendanceMinutes[result.index] === projectIndex ? result.attendanceMinutes : 0
+          )).reduce((attendanceSum, minutes) => attendanceSum + minutes, 0);
+          return sum + workMinutes + attendanceMinutes + result.indirectWorkMinutes;
+        }, 0);
+        const projectTargetMet = weeklyPmsAppliedMinutes >= week.targetMinutes;
+        return `
+          <tr class="pms-week-row ${weekIndex % 2 === 1 ? "week-alt" : ""}">
+            <td>${weekIndex + 1}주 ${first.getMonth() + 1}/${first.getDate()}~${last.getMonth() + 1}/${last.getDate()}</td>
+            ${week.days.map((result) => {
+              const day = state.days[result.index];
+              const date = parseDateValue(day.date);
+              return `<td>${date.getMonth() + 1}/${date.getDate()} <span class="muted">${CONFIG.weekdays[date.getDay()]}</span></td>`;
+            }).join("")}
+            <td>주 합계 <span class="${projectTargetMet ? "good" : "bad"}">${formatMinutes(weeklyPmsAppliedMinutes)}/${formatMinutes(week.targetMinutes)}</span></td>
+          </tr>
+        `;
+      }
+
+      function renderIndirectWorkRow(week, weekIndex) {
+        return `
+          <tr class="pms-project-row pms-project-start pms-project-end ${weekBlockClass(weekIndex)}">
           <td class="project-cell">
-            <span class="project-name">공통</span>
+            <span class="project-name">간접근무</span>
           </td>
-          <td class="pms-kind">간접근무</td>
           ${week.days.map((result) => `
             <td class="pms-date-cell ${result.indirectWorkMinutes > 0 ? "" : "assignment-disabled"}">
               <span class="output">${formatMinutes(result.indirectWorkMinutes)}</span>
             </td>
           `).join("")}
           <td class="pms-total-cell"><span class="output">${formatMinutes(week.indirectWorkMinutes)}</span></td>
-        </tr>
-      `;
+          </tr>
+        `;
+      }
 
-      pmsRowsEl.innerHTML = indirectWorkRow + Array.from({ length: projectCount }, (_, projectIndex) => {
+      function renderProjectRow(week, weekIndex, projectIndex) {
         const rate = state.projectRates[projectIndex] ?? 0;
-        return kinds.map((kind, kindIndex) => {
-          const values = kind.distribution === "work"
-            ? workAllocations[projectIndex]
-            : week.days.map((result) => pmsProjectMinutes(result, kind, projectIndex));
-          const total = values.reduce((sum, minutes) => sum + minutes, 0);
-          return `
-            <tr class="pms-project-row ${projectIndex % 2 === 1 ? "project-alt" : ""} ${kindIndex === 0 ? "pms-project-start" : ""} ${kindIndex === kinds.length - 1 ? "pms-project-end" : ""}">
-              ${kindIndex === 0 ? `
-                <td class="project-cell" rowspan="4">
-                  <span class="project-name">프로젝트 ${projectIndex + 1}</span>
-                  <label>
-                    참여율 [%]
-                    <input class="cell-input rate-input" type="number" min="0" max="100" step="1" data-project-rate="${projectIndex}" value="${rate}">
-                  </label>
+        const workTotal = week.days.reduce((sum, result) => sum + workAllocations[projectIndex][result.index], 0);
+        const assignTotals = Object.fromEntries(assignKinds.map((kind) => [
+          kind.key,
+          week.days.reduce((sum, result) => sum + pmsProjectMinutes(result, { ...kind, distribution: "assign" }, projectIndex), 0)
+        ]));
+        return `
+          <tr class="pms-project-row ${projectIndex % 2 === 1 ? "project-alt" : ""} ${weekBlockClass(weekIndex)} ${projectIndex === projectCount - 1 ? "pms-week-block-end" : ""} pms-project-start pms-project-end">
+            <td class="project-cell">
+              <span class="project-name">프로젝트 ${projectIndex + 1}</span>
+              <label>
+                참여율 [%]
+                <input class="cell-input rate-input" type="number" min="0" max="100" step="1" data-project-rate="${projectIndex}" value="${rate}">
+              </label>
+            </td>
+            ${week.days.map((result) => {
+              const workMinutes = workAllocations[projectIndex][result.index];
+              const hasAnyValue = workMinutes > 0 || assignKinds.some((kind) => (
+                state.pmsAssignments[kind.key][result.index] === projectIndex && result[kind.key] > 0
+              ));
+              return `
+                <td class="pms-date-cell ${hasAnyValue ? "" : "assignment-disabled"}">
+                  <div class="pms-combo">
+                    <div class="pms-combo-line ${workMinutes > 0 ? "" : "empty"}">
+                      <span class="pms-combo-label">근무</span>
+                      <span class="pms-combo-value">${formatMinutes(workMinutes)}</span>
+                    </div>
+                    ${assignKinds.map((kind) => assignmentLine(result, kind, projectIndex)).join("")}
+                  </div>
                 </td>
-              ` : ""}
-              <td class="pms-kind">${kind.label}</td>
-              ${values.map((minutes, dayIndex) => {
-                const result = week.days[dayIndex];
-                const holidayWithoutSpecialWork = isHolidayWithoutSpecialWork(result);
-                const sourceMinutes = holidayWithoutSpecialWork ? 0 : result[kind.key];
-                if (kind.distribution !== "assign") {
-                  return `<td class="pms-date-cell ${holidayWithoutSpecialWork ? "assignment-disabled" : ""}"><span class="output">${formatMinutes(holidayWithoutSpecialWork ? 0 : minutes)}</span></td>`;
-                }
-                const disabled = holidayWithoutSpecialWork || sourceMinutes <= 0;
-                const checked = !disabled && state.pmsAssignments[kind.key][dayIndex] === projectIndex;
-                return `
-                  <td class="pms-date-cell ${checked ? "" : "assignment-disabled"}">
-                    <label class="assign-cell ${disabled ? "disabled" : ""}">
-                      <input type="checkbox" data-pms-assign-kind="${kind.key}" data-pms-assign-day="${dayIndex}" data-pms-assign-project="${projectIndex}" ${checked ? "checked" : ""} ${disabled ? "disabled" : ""}>
-                      <span class="output">${checked ? formatMinutes(sourceMinutes) : formatMinutes(0)}</span>
-                    </label>
-                  </td>
-                `;
-              }).join("")}
-              <td class="pms-total-cell"><span class="output">${formatMinutes(total)}</span></td>
-            </tr>
-          `;
-        }).join("");
-      }).join("");
+              `;
+            }).join("")}
+            <td class="pms-total-cell">
+              <div class="pms-combo">
+                <div class="pms-combo-line"><span class="pms-combo-label">근무</span><span class="pms-combo-value">${formatMinutes(workTotal)}</span></div>
+                <div class="pms-combo-line"><span class="pms-combo-label">잔근</span><span class="pms-combo-value">${formatMinutes(assignTotals.overtimePmsMinutes)}</span></div>
+                <div class="pms-combo-line"><span class="pms-combo-label">특근</span><span class="pms-combo-value">${formatMinutes(assignTotals.specialMinutes)}</span></div>
+                <div class="pms-combo-line"><span class="pms-combo-label">근태</span><span class="pms-combo-value">${formatMinutes(assignTotals.attendanceMinutes)}</span></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }
 
-      const totalRate = state.projectRates.reduce((sum, rate) => sum + rate, 0);
-      const kindTotals = kinds.map((kind) => week.days.reduce((sum, result) => sum + result[kind.key], 0));
+      pmsRowsEl.innerHTML = weeks.map((week, weekIndex) => (
+        renderWeekHeader(week, weekIndex)
+        + renderIndirectWorkRow(week, weekIndex)
+        + Array.from({ length: projectCount }, (_, projectIndex) => renderProjectRow(week, weekIndex, projectIndex)).join("")
+      )).join("");
+
+      const monthlyResults = monthlyAssignableResults(weeks);
+      const monthlyTargets = monthlyProjectTargets(weeks, projectCount);
+      const monthlyStatus = Array.from({ length: projectCount }, (_, projectIndex) => {
+        const work = monthlyResults.reduce((sum, result) => sum + workAllocations[projectIndex][result.index], 0);
+        const attendance = assignedProjectTotal(monthlyResults, "attendanceMinutes", projectIndex);
+        const applied = work + attendance;
+        const diff = applied - monthlyTargets[projectIndex];
+        return `[프로젝트 ${projectIndex + 1}: ${formatMinutes(applied)}/${formatMinutes(monthlyTargets[projectIndex])}${diff === 0 ? "" : ` (${diff > 0 ? "+" : ""}${formatMinutes(diff)})`}]`;
+      }).join(" ");
 
       pmsFootEl.innerHTML = `
         <tr>
-          <td class="pms-project-head">참여율 합계</td>
-          <td class="pms-kind-head"><span class="${totalRate === 100 ? "good" : "warn"}">${totalRate}%</span></td>
-          <td class="pms-date-cell" colspan="7">주간 근무 목표: ${formatMinutes(week.targetMinutes)} / PMS 간접 근무: ${formatMinutes(week.indirectWorkMinutes)} / 입력 가능 PMS 근무: ${formatMinutes(kindTotals[0])}, 잔근 ${formatMinutes(kindTotals[1])}, 특근 ${formatMinutes(kindTotals[2])}, 근태 ${formatMinutes(kindTotals[3])}</td>
+          <td class="pms-project-head">월간 공수 배분</td>
+          <td class="pms-date-cell" colspan="7">근무+근태: ${monthlyStatus || "월간 배분 대상이 없습니다."}</td>
           <td class="pms-total-cell"></td>
         </tr>
       `;
     }
 
-    function renderSummary(week) {
-      const weeklyWorkWithIndirect = week.pmsWorkMinutes + week.attendanceMinutes + week.indirectWorkMinutes;
-      const standardWorkMet = weeklyWorkWithIndirect >= week.targetMinutes;
-      const overtimeWithinLimit = week.overtimeMinutes <= CONFIG.weeklyOvertimeLimitMinutes;
-      targetMetric.textContent = formatHoursMinutes(week.targetMinutes);
-      workMetric.textContent = formatHoursMinutes(weeklyWorkWithIndirect);
-      workMetric.className = `metric-value ${standardWorkMet ? "good" : "bad"}`;
-      pmsMetric.textContent = formatMinutes(week.pmsAppliedMinutes);
-      shortageMetric.textContent = formatMinutes(week.shortageMinutes);
-      shortageMetric.className = `metric-value ${week.shortageMinutes === 0 ? "good" : "bad"}`;
-      overtimeMetric.textContent = formatMinutes(week.overtimeMinutes);
-      overtimeMetric.className = `metric-value ${overtimeWithinLimit ? "" : "bad"}`;
-
+    function renderStatus(monthResult) {
       const messages = [];
-      if (week.shortageMinutes === 0) {
-        messages.push("PMS 공수 부족이 없습니다.");
-      } else {
-        messages.push(`PMS 공수가 ${week.shortageMinutes}분 부족합니다.`);
-      }
-      if (standardWorkMet) {
-        messages.push("주간 근무시간(근무+근태+간접)이 주간 표준 근무 시간 이상입니다.");
-      } else {
-        messages.push("주간 근무시간(근무+근태+간접)이 주간 표준 근무 시간보다 부족합니다.");
-      }
+      const totalRate = state.projectRates.reduce((sum, rate) => sum + rate, 0);
+      const weeksOverLimit = monthResult.weeks.filter((week) => week.overtimeMinutes > CONFIG.weeklyOvertimeLimitMinutes);
+      const weeksWithShortage = monthResult.weeks.filter((week) => week.shortageMinutes > 0);
+
+      messages.push(`프로젝트 참여율 합계 ${totalRate}%`);
       if (state.autoOptimizeEnabled) {
-        messages.push("잔근 자동 최적화가 켜져 있어 입력 변경 시 결과를 다시 계산합니다.");
+        messages.push("잔근 자동 최적화 ON");
+      }
+      if (weeksWithShortage.length) {
+        messages.push(`주간 PMS 공수 부족 ${weeksWithShortage.length}개 주`);
+      } else {
+        messages.push("주간 PMS 공수 부족 없음");
+      }
+      if (weeksOverLimit.length) {
+        messages.push(`주 12시간 잔근 한도 초과 ${weeksOverLimit.length}개 주`);
       }
       if (state.holidayLoadStatus === "loading") {
-        messages.push("공휴일 정보를 불러오는 중입니다.");
+        messages.push("공휴일 정보를 불러오는 중");
       } else if (state.holidayLoadStatus === "loaded") {
-        const holidayCount = state.days.filter((day) => holidayNameForDate(day.date)).length;
-        messages.push(
-          holidayCount > 0
-            ? `공휴일 ${holidayCount}일이 휴일로 자동 반영되었습니다.`
-            : "이 주에는 자동 반영할 공휴일이 없습니다."
-        );
+        const holidayCount = state.days.filter((day) => day.inTargetMonth && holidayNameForDate(day.date)).length;
+        messages.push(holidayCount > 0 ? `공휴일 ${holidayCount}일 자동 반영` : "자동 반영된 공휴일 없음");
       } else if (state.holidayLoadStatus === "error") {
-        messages.push("공휴일 정보를 불러오지 못했습니다. 네트워크 상태를 확인해 주세요.");
+        messages.push("공휴일 정보를 불러오지 못함");
       }
-      if (!overtimeWithinLimit) {
-        messages.push("인정 잔근 합계가 주 12시간 한도를 초과합니다.");
-      }
-      messageEl.textContent = messages.join(" ");
-    }
 
-    function renderTableTotals(week) {
-      const overtimeWithinLimit = week.overtimeMinutes <= CONFIG.weeklyOvertimeLimitMinutes;
-      tableWorkTotal.textContent = formatHoursMinutes(week.workMinutes);
-      tableActualOvertimeTotal.textContent = formatMinutes(week.actualOvertimeMinutes);
-      tableAdjustmentTotal.textContent = formatMinutes(week.adjustmentMinutes);
-      tableAdjustmentTotal.className = "output bad";
-      tableOvertimeTotal.textContent = formatMinutes(week.overtimeMinutes);
-      tableOvertimeTotal.className = `output ${overtimeWithinLimit ? "good" : "bad"}`;
-      tablePmsTotal.textContent = formatMinutes(week.pmsWorkMinutes);
-      tablePmsOvertimeTotal.textContent = formatMinutes(week.overtimeMinutes);
-      tableAttendanceTotal.textContent = formatMinutes(week.attendanceMinutes);
-      tableSpecialTotal.textContent = formatMinutes(week.specialMinutes);
-      tableIndirectWorkTotal.textContent = formatMinutes(week.indirectWorkMinutes);
-      tableShortageTotal.textContent = formatMinutes(week.shortageImpactMinutes);
-      tableShortageTotal.className = "output bad";
-      tableLimitNote.textContent = `PMS 근무+근태+간접근무=${formatMinutes(week.pmsWorkMinutes + week.attendanceMinutes + week.indirectWorkMinutes)}`;
-      tableLimitNote.className = "muted";
+      statusBarEl.textContent = messages.join(" · ");
     }
 
     function render() {
@@ -1831,11 +2105,10 @@
       }
       renderOptimizeButton();
       const requestPlan = state.autoOptimizeEnabled ? state.optimizedMinutes : null;
-      const week = calculateWeek(requestPlan);
-      renderRows(week.days);
-      renderPmsInputTable(week);
-      renderTableTotals(week);
-      renderSummary(week);
+      const monthResult = calculateMonth(requestPlan);
+      renderRows(monthResult.weeks);
+      renderPmsInputTable(monthResult.weeks);
+      renderStatus(monthResult);
     }
 
     function renderOptimizeButton() {
@@ -1880,7 +2153,7 @@
       } else {
         day[field] = value;
       }
-      state.optimizedMinutes = Array(7).fill(null);
+      state.optimizedMinutes = Array(state.days.length).fill(null);
     }
 
     function updateField(index, field, value) {
@@ -1931,34 +2204,34 @@
         }
       });
 
-      state.optimizedMinutes = Array(7).fill(null);
+      state.optimizedMinutes = Array(state.days.length).fill(null);
       render();
       return true;
     }
 
     function applySample() {
-      const monday = parseDateValue(weekStartEl.value);
       const sample = [
         ["출근", "07:33", "20:36:20", 26, false, "", "", 0],
         ["출근", "08:00", "20:31:45", 0, true, "08:00", "13:00", 0],
-        ["휴일", "", "", 0, false, "", "", 0],
+        ["출근", "07:33:19", "21:20:24", 11, false, "", "", 0],
         ["출근", "07:33:38", "20:05:01", 30, false, "", "", 10],
-        ["출근", "08:14:47", "18:22:20", 0, false, "", "", 0],
-        ["휴일", "", "", 0, false, "", "", 0],
-        ["휴일", "", "", 0, false, "", "", 0]
+        ["출근", "08:14:47", "18:22:20", 0, false, "", "", 0]
       ];
-      state.days = sample.map((item, index) => ({
-        date: localDateValue(addDays(monday, index)),
-        workType: item[0],
-        start: item[1],
-        end: item[2],
-        nonWorkMinutes: item[3],
-        outingEnabled: item[4],
-        outingStart: item[5],
-        outingEnd: item[6],
-        adjustmentMinutes: item[7]
-      }));
-      state.optimizedMinutes = Array(7).fill(null);
+      let sampleIndex = 0;
+      state.days.forEach((day) => {
+        if (!day.inTargetMonth || isWeekendDay(day.date) || holidayNameForDate(day.date) || sampleIndex >= sample.length) return;
+        const item = sample[sampleIndex];
+        day.workType = item[0];
+        day.start = item[1];
+        day.end = item[2];
+        day.nonWorkMinutes = item[3];
+        day.outingEnabled = item[4];
+        day.outingStart = item[5];
+        day.outingEnd = item[6];
+        day.adjustmentMinutes = item[7];
+        sampleIndex += 1;
+      });
+      state.optimizedMinutes = Array(state.days.length).fill(null);
       render();
     }
 
@@ -1988,9 +2261,9 @@
       }
     });
 
-    weekStartEl.addEventListener("change", () => {
-      if (!weekStartEl.value) return;
-      setWeek(parseDateValue(weekStartEl.value));
+    targetMonthEl.addEventListener("change", () => {
+      if (!targetMonthEl.value) return;
+      setMonth(parseMonthValue(targetMonthEl.value));
     });
 
     projectCountEl.addEventListener("change", () => {
@@ -2034,11 +2307,22 @@
       render();
     });
 
+    document.querySelectorAll("[data-tab]").forEach((button) => {
+      button.addEventListener("click", () => {
+        state.activeTab = button.dataset.tab;
+        document.querySelectorAll("[data-tab]").forEach((item) => {
+          item.classList.toggle("active", item.dataset.tab === state.activeTab);
+        });
+        document.querySelector("#attendancePanel").classList.toggle("hidden", state.activeTab !== "attendance");
+        document.querySelector("#pmsPanel").classList.toggle("hidden", state.activeTab !== "pms");
+      });
+    });
+
     optimizeButton.addEventListener("click", toggleAutoOptimize);
     document.querySelector("#sampleButton").addEventListener("click", applySample);
-    document.querySelector("#clearButton").addEventListener("click", () => setWeek(parseDateValue(weekStartEl.value)));
+    document.querySelector("#clearButton").addEventListener("click", () => setMonth(parseMonthValue(targetMonthEl.value)));
 
-    setWeek(new Date());
+    setMonth(new Date());
   </script>
 </body>
 </html>
