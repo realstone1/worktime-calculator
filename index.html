@@ -860,7 +860,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-12 16:00</span>
+          <span class="version-stamp">마지막 수정 2026-07-12 20:37</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -870,7 +870,7 @@
       <div class="toolbar">
         <div class="field">
           <label for="projectCount">프로젝트 수</label>
-          <input id="projectCount" type="number" min="1" max="10" step="1" value="1">
+          <input id="projectCount" type="number" min="1" max="10" step="1" value="2">
         </div>
         <div class="field">
           <label for="targetMonth">대상 월</label>
@@ -988,8 +988,8 @@
       days: [],
       targetMonth: "",
       activeTab: "attendance",
-      projectCount: 1,
-      projectRates: [100],
+      projectCount: 2,
+      projectRates: [20, 80],
       pmsAssignments: {
         attendanceMinutes: [],
         overtimePmsMinutes: [],
