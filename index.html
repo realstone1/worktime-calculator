@@ -145,6 +145,69 @@
       box-shadow: inset 0 0 0 1px rgba(37, 99, 235, 0.08);
     }
 
+    .time-picker {
+      position: fixed;
+      z-index: 1000;
+      display: none;
+      width: 230px;
+      padding: 9px;
+      border: 1px solid #9aa7b8;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    }
+
+    .time-picker.open {
+      display: grid;
+      gap: 8px;
+    }
+
+    .time-picker-title {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 750;
+    }
+
+    .time-picker-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .time-picker-controls.range {
+      grid-template-columns: 1fr;
+    }
+
+    .time-picker-row {
+      display: grid;
+      grid-template-columns: 46px 1fr 1fr;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .time-picker-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .time-picker select {
+      width: 100%;
+      height: 28px;
+      padding: 3px 5px;
+    }
+
+    .time-picker-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+
+    .time-picker-actions button {
+      height: 26px;
+      padding: 0 9px;
+    }
+
     button {
       height: 31px;
       border: 1px solid var(--line-strong);
@@ -367,48 +430,48 @@
       background: #f8fafc;
     }
 
-    .work-table th:nth-child(n+2):nth-child(-n+7),
-    .work-table tbody td:nth-child(n+2):nth-child(-n+7) {
+    .work-table th:nth-child(n+2):nth-child(-n+6),
+    .work-table tbody td:nth-child(n+2):nth-child(-n+6) {
       background: #f3f7ff;
     }
 
-    .work-table th:nth-child(8),
-    .work-table tbody td:nth-child(8) {
+    .work-table th:nth-child(7),
+    .work-table tbody td:nth-child(7) {
       background: #f1fbf7;
     }
 
-    .work-table th:nth-child(n+9):nth-child(-n+12),
-    .work-table tbody td:nth-child(n+9):nth-child(-n+12) {
+    .work-table th:nth-child(n+8):nth-child(-n+11),
+    .work-table tbody td:nth-child(n+8):nth-child(-n+11) {
       background: #fff8e8;
     }
 
-    .work-table th:nth-child(n+13):nth-child(-n+14),
-    .work-table tbody td:nth-child(n+13):nth-child(-n+14) {
+    .work-table th:nth-child(n+12):nth-child(-n+13),
+    .work-table tbody td:nth-child(n+12):nth-child(-n+13) {
       background: #f7f3ff;
     }
 
-    .work-table th:nth-child(n+15):nth-child(-n+19),
-    .work-table tbody td:nth-child(n+15):nth-child(-n+19) {
+    .work-table th:nth-child(n+14):nth-child(-n+18),
+    .work-table tbody td:nth-child(n+14):nth-child(-n+18) {
       background: #eefaf5;
     }
 
-    .work-table th:nth-child(20),
-    .work-table tbody td:nth-child(20) {
+    .work-table th:nth-child(19),
+    .work-table tbody td:nth-child(19) {
       background: #fff;
     }
 
     .work-table th:nth-child(2),
     .work-table tbody td:nth-child(2),
+    .work-table th:nth-child(7),
+    .work-table tbody td:nth-child(7),
     .work-table th:nth-child(8),
     .work-table tbody td:nth-child(8),
-    .work-table th:nth-child(9),
-    .work-table tbody td:nth-child(9),
-    .work-table th:nth-child(13),
-    .work-table tbody td:nth-child(13),
-    .work-table th:nth-child(15),
-    .work-table tbody td:nth-child(15),
-    .work-table th:nth-child(20),
-    .work-table tbody td:nth-child(20) {
+    .work-table th:nth-child(12),
+    .work-table tbody td:nth-child(12),
+    .work-table th:nth-child(14),
+    .work-table tbody td:nth-child(14),
+    .work-table th:nth-child(19),
+    .work-table tbody td:nth-child(19) {
       border-left: 2px solid #95a3b5;
     }
 
@@ -453,23 +516,23 @@
       white-space: normal;
     }
 
-    .work-table th:nth-child(n+2):nth-child(-n+7) {
+    .work-table th:nth-child(n+2):nth-child(-n+6) {
       background: #e7eefc;
     }
 
-    .work-table th:nth-child(8) {
+    .work-table th:nth-child(7) {
       background: #e3f5ee;
     }
 
-    .work-table th:nth-child(n+9):nth-child(-n+12) {
+    .work-table th:nth-child(n+8):nth-child(-n+11) {
       background: #fff0cc;
     }
 
-    .work-table th:nth-child(n+13):nth-child(-n+14) {
+    .work-table th:nth-child(n+12):nth-child(-n+13) {
       background: #eee7ff;
     }
 
-    .work-table th:nth-child(n+15):nth-child(-n+19) {
+    .work-table th:nth-child(n+14):nth-child(-n+18) {
       background: #ddf3e8;
     }
 
@@ -498,9 +561,10 @@
 
     .work-table tbody tr.week-total td:nth-child(2),
     .work-table tbody tr.week-total td:nth-child(3),
-    .work-table tbody tr.week-total td:nth-child(7),
-    .work-table tbody tr.week-total td:nth-child(9),
-    .work-table tbody tr.week-total td:nth-child(14) {
+    .work-table tbody tr.week-total td:nth-child(4),
+    .work-table tbody tr.week-total td:nth-child(8),
+    .work-table tbody tr.week-total td:nth-child(10),
+    .work-table tbody tr.week-total td:nth-child(15) {
       border-left: 2px solid #95a3b5;
     }
 
@@ -560,9 +624,15 @@
 
     .outing-start-cell {
       display: grid;
-      grid-template-columns: 14px 1fr;
+      grid-template-columns: 14px minmax(0, 1fr) 8px minmax(0, 1fr);
       align-items: center;
       gap: 4px;
+    }
+
+    .outing-time-separator {
+      color: var(--muted);
+      font-weight: 750;
+      text-align: center;
     }
 
     .outing-start-cell input[type="checkbox"] {
@@ -860,7 +930,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-12 20:37</span>
+          <span class="version-stamp">마지막 수정 2026-07-12 23:02</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -895,8 +965,7 @@
           <col style="width: 68px">
           <col style="width: 68px">
           <col style="width: 59px">
-          <col style="width: 86px">
-          <col style="width: 68px">
+          <col style="width: 158px">
           <col style="width: 72px">
           <col style="width: 72px">
           <col style="width: 59px">
@@ -914,12 +983,11 @@
         <thead>
           <tr>
             <th><span class="th-title">일자</span><span class="th-unit">[월/일] <span class="th-help" tabindex="0" data-help="대상 월을 포함하는 전체 주 범위로 자동 표시되는 날짜입니다. 월 밖 날짜는 주간 확인에만 사용합니다.">?</span></span></th>
-            <th><span class="th-title">근태</span><span class="th-unit">[구분] <span class="th-help" tabindex="0" data-help="출근, 출장, 연차, 반차, 반반차, 휴일, 특근 중 하나를 선택합니다. 공가나 병가는 같은 시간의 연차/반차/반반차로 입력합니다. 외출은 외출 시작시간 칸의 체크박스로 선택합니다.">?</span></span></th>
+            <th><span class="th-title">근태</span><span class="th-unit">[구분] <span class="th-help" tabindex="0" data-help="출근, 출장, 연차, 반차, 반반차, 휴일, 특근 중 하나를 선택합니다. 공가나 병가는 같은 시간의 연차/반차/반반차로 입력합니다. 외출은 외출 시간 칸의 체크박스로 선택합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>출근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 출근시간을 24시간 형식으로 입력합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>퇴근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 퇴근시간을 입력합니다. 자정 이후 새벽 퇴근은 24:00:00~29:59:59 같은 누적 시간이나 00:00:00~05:59:59 같은 일반 시각 모두 입력할 수 있습니다. 일반 시각으로 입력한 새벽 퇴근값은 계산 시 자동으로 24시간을 더합니다.">?</span></span></th>
             <th><span class="th-title">비업무<br>시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="근무 중 업무로 인정되지 않는 시간을 분 단위로 입력합니다. HARU에서 복사한 값이 1000 이상이면 뒤의 0 두 개를 제외해 분 단위로 환산합니다.">?</span></span></th>
-            <th><span class="th-title">외출<br>시작시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 시작시간을 시:분 단위로 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
-            <th><span class="th-title">외출<br>종료시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 종료시간을 시:분 단위로 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
+            <th><span class="th-title">외출 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 시작시간과 종료시간을 10분 단위로 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
             <th><span class="th-title">체류시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="인정 퇴근시간에서 인정 출근시간, 비업무시간, 휴게시간을 뺀 전체 업무시간입니다. 잔근 시간도 포함합니다.">?</span></span></th>
             <th><span class="th-title">실제<br>잔근 시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="출근일은 인정 출퇴근 간격이 9시간을 넘는 부분이 출발점입니다. 간접근무가 있는 날은 직접 근무 기준 시간과 그 구간의 휴게시간을 뺀 나머지입니다. 반차는 4시간 30분, 반반차는 6시간 30분을 넘는 부분이 출발점입니다.">?</span></span></th>
             <th><span class="th-title">잔근<br>보정</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="이미 신청한 잔근이 계산 결과보다 작거나 다르거나 수동 시뮬레이션이 필요한 경우, 잔근 시간에서 차감할 시간을 입력합니다.">?</span></span></th>
@@ -1014,9 +1082,15 @@
     const targetMonthEl = document.querySelector("#targetMonth");
     const optimizeButton = document.querySelector("#optimizeButton");
     const statusBarEl = document.querySelector("#statusBar");
+    const outingTimePickerEl = document.createElement("div");
+    let activeOutingTimePicker = null;
     const workTableColumns = [...workTableEl.querySelectorAll("col")];
     const workTableBaseColumnWidths = workTableColumns.map((column) => Number.parseFloat(column.style.width) || 0);
     const workTableBaseWidth = workTableBaseColumnWidths.reduce((sum, width) => sum + width, 0);
+    outingTimePickerEl.className = "time-picker";
+    outingTimePickerEl.setAttribute("role", "dialog");
+    outingTimePickerEl.setAttribute("aria-label", "외출 시간 선택");
+    document.body.appendChild(outingTimePickerEl);
     function pad2(value) {
       return String(value).padStart(2, "0");
     }
@@ -1919,7 +1993,8 @@
       const weeklyWorkMet = weeklyWorkWithIndirect >= week.targetMinutes;
       return `
         <tr class="week-total">
-          <td colspan="7">${weekIndex + 1}주 합계 - <span class="muted">주간 표준 근무 시간 ${formatHoursMinutes(week.targetMinutes)}</span> / <span class="${weeklyWorkMet ? "muted" : "bad"}">주간 근무시간 ${formatHoursMinutes(weeklyWorkWithIndirect)}</span></td>
+          <td>${weekIndex + 1}주 합계</td>
+          <td colspan="5">주간 표준 근무 시간 ${formatHoursMinutes(week.targetMinutes)} / <span class="${weeklyWorkMet ? "" : "bad"}">주간 근무시간 ${formatHoursMinutes(weeklyWorkWithIndirect)}</span></td>
           <td><span class="output">${formatHoursMinutes(week.workMinutes)}</span></td>
           <td><span class="output">${formatMinutes(week.actualOvertimeMinutes)}</span></td>
           <td><span class="output bad">${formatMinutes(week.adjustmentMinutes)}</span></td>
@@ -1983,12 +2058,13 @@
           <td><input class="cell-input" type="text" inputmode="numeric" data-field="end" value="${day.end}" ${needsClock ? "" : "disabled"}></td>
           <td><input class="cell-input minute-input" type="text" inputmode="numeric" data-field="nonWorkMinutes" value="${day.nonWorkMinutes}" ${needsClock ? "" : "disabled"}></td>
           <td>
-            <label class="outing-start-cell">
+            <div class="outing-start-cell">
               <input type="checkbox" data-field="outingEnabled" ${day.outingEnabled && canToggleOuting ? "checked" : ""} ${canToggleOuting ? "" : "disabled"}>
               <input class="cell-input outing-time ${hasOutingWarning ? "outing-warning" : ""}" type="text" inputmode="numeric" data-field="outingStart" value="${day.outingStart}" title="${outingWarningTitle}" ${needsOuting ? "" : "disabled"}>
-            </label>
+              <span class="outing-time-separator">-</span>
+              <input class="cell-input outing-time ${hasOutingWarning ? "outing-warning" : ""}" type="text" inputmode="numeric" data-field="outingEnd" value="${day.outingEnd}" title="${outingWarningTitle}" ${needsOuting ? "" : "disabled"}>
+            </div>
           </td>
-          <td><input class="cell-input outing-time ${hasOutingWarning ? "outing-warning" : ""}" type="text" inputmode="numeric" data-field="outingEnd" value="${day.outingEnd}" title="${outingWarningTitle}" ${needsOuting ? "" : "disabled"}></td>
           <td class="${isLowWork ? "low-work-cell" : ""}"><span class="output">${formatClock(result.workSeconds)}</span></td>
           <td class="${isShortOvertime ? "short-overtime-cell" : ""}"><span class="output">${formatClock(result.actualOvertimeSeconds)}</span></td>
           <td><input class="cell-input minute-input" type="text" inputmode="numeric" data-field="adjustmentMinutes" value="${day.adjustmentMinutes}" ${needsClock ? "" : "disabled"}></td>
@@ -2204,6 +2280,7 @@
     }
 
     function render() {
+      closeOutingTimePicker();
       if (state.autoOptimizeEnabled) {
         state.optimizedMinutes = buildOptimizedPlan();
       }
@@ -2292,6 +2369,136 @@
       return value;
     }
 
+    function snapSecondsToTenMinutes(seconds, direction = "round") {
+      if (seconds == null || !Number.isFinite(seconds)) return 9 * CONFIG.hour;
+      const step = 10 * CONFIG.minute;
+      if (direction === "ceil") return Math.ceil(seconds / step) * step;
+      if (direction === "floor") return Math.floor(seconds / step) * step;
+      return Math.round(seconds / step) * step;
+    }
+
+    function defaultOutingPickerSeconds(day, field) {
+      const current = parseWorkdayTimeToSeconds(day[field]);
+      if (current != null) return snapSecondsToTenMinutes(current);
+      if (field === "outingEnd") {
+        const start = parseWorkdayTimeToSeconds(day.outingStart);
+        if (start != null) return Math.min(29 * CONFIG.hour + 50 * CONFIG.minute, start + 10 * CONFIG.minute);
+        const end = parseEndTimeToSeconds(day.end);
+        if (end != null) return snapSecondsToTenMinutes(end, "floor");
+        return 18 * CONFIG.hour;
+      }
+      const start = parseTimeToSeconds(day.start);
+      if (start != null) return snapSecondsToTenMinutes(start, "ceil");
+      return 9 * CONFIG.hour;
+    }
+
+    function closeOutingTimePicker() {
+      activeOutingTimePicker = null;
+      outingTimePickerEl.classList.remove("open");
+      outingTimePickerEl.innerHTML = "";
+    }
+
+    function positionOutingTimePicker(anchor) {
+      const rect = anchor.getBoundingClientRect();
+      const pickerWidth = 230;
+      const top = Math.min(window.innerHeight - 120, rect.bottom + 6);
+      const left = Math.max(8, Math.min(window.innerWidth - pickerWidth - 8, rect.left));
+      outingTimePickerEl.style.top = `${Math.max(8, top)}px`;
+      outingTimePickerEl.style.left = `${left}px`;
+    }
+
+    function outingPickerParts(day, field) {
+      const selectedSeconds = defaultOutingPickerSeconds(day, field);
+      return {
+        hour: Math.max(6, Math.min(29, Math.floor(selectedSeconds / CONFIG.hour))),
+        minute: Math.max(0, Math.min(50, Math.floor((selectedSeconds % CONFIG.hour) / CONFIG.minute / 10) * 10))
+      };
+    }
+
+    function timePickerOptions(selectedHour, selectedMinute) {
+      const hourOptions = Array.from({ length: 24 }, (_, offset) => offset + 6)
+        .map((hour) => `<option value="${hour}" ${hour === selectedHour ? "selected" : ""}>${pad2(hour)}시</option>`)
+        .join("");
+      const minuteOptions = Array.from({ length: 6 }, (_, offset) => offset * 10)
+        .map((minute) => `<option value="${minute}" ${minute === selectedMinute ? "selected" : ""}>${pad2(minute)}분</option>`)
+        .join("");
+      return { hourOptions, minuteOptions };
+    }
+
+    function timePickerRow(label, prefix, hour, minute) {
+      const { hourOptions, minuteOptions } = timePickerOptions(hour, minute);
+      return `
+        <div class="time-picker-row">
+          <span class="time-picker-label">${label}</span>
+          <select data-time-picker-hour="${prefix}">${hourOptions}</select>
+          <select data-time-picker-minute="${prefix}">${minuteOptions}</select>
+        </div>
+      `;
+    }
+
+    function openOutingTimePicker(index, field, anchor) {
+      const day = state.days[index];
+      if (!day || !day.outingEnabled || !canUseOuting(day)) return;
+      const selected = outingPickerParts(day, field);
+
+      activeOutingTimePicker = { index, field, mode: "single" };
+      outingTimePickerEl.innerHTML = `
+        <div class="time-picker-title">${field === "outingStart" ? "외출 시작 시간" : "외출 종료 시간"}</div>
+        <div class="time-picker-controls">
+          <select data-time-picker-hour="single">${timePickerOptions(selected.hour, selected.minute).hourOptions}</select>
+          <select data-time-picker-minute="single">${timePickerOptions(selected.hour, selected.minute).minuteOptions}</select>
+        </div>
+        <div class="time-picker-actions">
+          <button type="button" data-time-picker-close>닫기</button>
+          <button class="primary" type="button" data-time-picker-apply>적용</button>
+        </div>
+      `;
+      positionOutingTimePicker(anchor);
+      outingTimePickerEl.classList.add("open");
+    }
+
+    function openOutingRangePicker(index, anchor) {
+      const day = state.days[index];
+      if (!day || !day.outingEnabled || !canUseOuting(day)) return;
+      const start = outingPickerParts(day, "outingStart");
+      const end = outingPickerParts(day, "outingEnd");
+
+      activeOutingTimePicker = { index, mode: "range" };
+      outingTimePickerEl.innerHTML = `
+        <div class="time-picker-title">외출 시간 선택</div>
+        <div class="time-picker-controls range">
+          ${timePickerRow("시작", "start", start.hour, start.minute)}
+          ${timePickerRow("종료", "end", end.hour, end.minute)}
+        </div>
+        <div class="time-picker-actions">
+          <button type="button" data-time-picker-close>닫기</button>
+          <button class="primary" type="button" data-time-picker-apply>적용</button>
+        </div>
+      `;
+      positionOutingTimePicker(anchor);
+      outingTimePickerEl.classList.add("open");
+    }
+
+    function applyOutingTimePicker() {
+      if (!activeOutingTimePicker) return;
+      if (activeOutingTimePicker.mode === "range") {
+        const startHour = Number(outingTimePickerEl.querySelector('[data-time-picker-hour="start"]')?.value);
+        const startMinute = Number(outingTimePickerEl.querySelector('[data-time-picker-minute="start"]')?.value);
+        const endHour = Number(outingTimePickerEl.querySelector('[data-time-picker-hour="end"]')?.value);
+        const endMinute = Number(outingTimePickerEl.querySelector('[data-time-picker-minute="end"]')?.value);
+        if (![startHour, startMinute, endHour, endMinute].every(Number.isFinite)) return;
+        setFieldValue(activeOutingTimePicker.index, "outingStart", `${pad2(startHour)}:${pad2(startMinute)}`);
+        setFieldValue(activeOutingTimePicker.index, "outingEnd", `${pad2(endHour)}:${pad2(endMinute)}`);
+      } else {
+        const hour = Number(outingTimePickerEl.querySelector('[data-time-picker-hour="single"]')?.value);
+        const minute = Number(outingTimePickerEl.querySelector('[data-time-picker-minute="single"]')?.value);
+        if (!Number.isFinite(hour) || !Number.isFinite(minute)) return;
+        setFieldValue(activeOutingTimePicker.index, activeOutingTimePicker.field, `${pad2(hour)}:${pad2(minute)}`);
+      }
+      closeOutingTimePicker();
+      render();
+    }
+
     function applyPastedGrid(startIndex, startField, text) {
       const rows = text
         .trim()
@@ -2361,11 +2568,45 @@
       setFieldValue(index, target.dataset.field, target.type === "checkbox" ? target.checked : target.value);
     });
 
+    rowsEl.addEventListener("click", (event) => {
+      const outingInput = event.target.closest(".outing-time");
+      if (outingInput && !outingInput.disabled) {
+        const index = Number(outingInput.closest("tr").dataset.index);
+        openOutingTimePicker(index, outingInput.dataset.field, outingInput);
+      }
+    });
+
     rowsEl.addEventListener("change", (event) => {
       const target = event.target;
       if (!target.dataset.field) return;
       const index = Number(target.closest("tr").dataset.index);
-      updateField(index, target.dataset.field, target.type === "checkbox" ? target.checked : target.value);
+      const field = target.dataset.field;
+      const value = target.type === "checkbox" ? target.checked : target.value;
+      updateField(index, field, value);
+      if (field === "outingEnabled" && value) {
+        window.setTimeout(() => {
+          const row = rowsEl.querySelector(`tr[data-index="${index}"]`);
+          const input = row?.querySelector('[data-field="outingStart"]');
+          if (input && !input.disabled) openOutingRangePicker(index, input);
+        }, 0);
+      }
+    });
+
+    outingTimePickerEl.addEventListener("click", (event) => {
+      if (event.target.closest("[data-time-picker-apply]")) {
+        applyOutingTimePicker();
+        return;
+      }
+      if (event.target.closest("[data-time-picker-close]")) {
+        closeOutingTimePicker();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!activeOutingTimePicker) return;
+      if (outingTimePickerEl.contains(event.target)) return;
+      if (event.target.closest(".outing-time")) return;
+      closeOutingTimePicker();
     });
 
     rowsEl.addEventListener("paste", (event) => {
