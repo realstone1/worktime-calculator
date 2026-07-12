@@ -287,6 +287,7 @@
 
     .th-help::after {
       content: attr(data-help);
+      display: none;
       position: absolute;
       left: 50%;
       top: calc(100% + 7px);
@@ -312,6 +313,7 @@
 
     .th-help::before {
       content: "";
+      display: none;
       position: absolute;
       left: 50%;
       top: calc(100% + 2px);
@@ -328,6 +330,7 @@
     .th-help:focus::after,
     .th-help:hover::before,
     .th-help:focus::before {
+      display: block;
       opacity: 1;
       transform: translate(-50%, 0);
     }
@@ -411,6 +414,43 @@
 
     .work-table th:nth-child(1) {
       background: #e9eef5;
+    }
+
+    .work-table {
+      font-size: calc(12.6px * var(--work-scale, 1));
+      min-width: calc(1450px * var(--work-scale, 1));
+    }
+
+    .work-table th,
+    .work-table td {
+      padding: calc(4.5px * var(--work-scale, 1));
+    }
+
+    .work-table th {
+      font-size: calc(10px * var(--work-scale, 1));
+    }
+
+    .work-table td {
+      height: calc(40px * var(--work-scale, 1));
+    }
+
+    .work-table .cell-input,
+    .work-table .cell-select {
+      height: calc(25px * var(--work-scale, 1));
+      padding: calc(3.5px * var(--work-scale, 1)) calc(4.5px * var(--work-scale, 1));
+    }
+
+    .work-table .date-sub {
+      font-size: calc(12px * var(--work-scale, 1));
+    }
+
+    .work-table .th-unit {
+      font-size: calc(9px * var(--work-scale, 1));
+    }
+
+    .work-table .muted {
+      overflow-wrap: anywhere;
+      white-space: normal;
     }
 
     .work-table th:nth-child(n+2):nth-child(-n+7) {
@@ -820,7 +860,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-12 12:13</span>
+          <span class="version-stamp">마지막 수정 2026-07-12 16:00</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -878,8 +918,8 @@
             <th><span class="th-title">인정<br>출근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 출근시간을 24시간 형식으로 입력합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>퇴근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 퇴근시간을 입력합니다. 자정 이후 새벽 퇴근은 24:00:00~29:59:59 같은 누적 시간이나 00:00:00~05:59:59 같은 일반 시각 모두 입력할 수 있습니다. 일반 시각으로 입력한 새벽 퇴근값은 계산 시 자동으로 24시간을 더합니다.">?</span></span></th>
             <th><span class="th-title">비업무<br>시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="근무 중 업무로 인정되지 않는 시간을 분 단위로 입력합니다. HARU에서 복사한 값이 1000 이상이면 뒤의 0 두 개를 제외해 분 단위로 환산합니다.">?</span></span></th>
-            <th><span class="th-title">외출<br>시작시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 시작시간을 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
-            <th><span class="th-title">외출<br>종료시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 종료시간을 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
+            <th><span class="th-title">외출<br>시작시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 시작시간을 시:분 단위로 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
+            <th><span class="th-title">외출<br>종료시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 종료시간을 시:분 단위로 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
             <th><span class="th-title">체류시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="인정 퇴근시간에서 인정 출근시간, 비업무시간, 휴게시간을 뺀 전체 업무시간입니다. 잔근 시간도 포함합니다.">?</span></span></th>
             <th><span class="th-title">실제<br>잔근 시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="출근일은 인정 출퇴근 간격이 9시간을 넘는 부분이 출발점입니다. 간접근무가 있는 날은 직접 근무 기준 시간과 그 구간의 휴게시간을 뺀 나머지입니다. 반차는 4시간 30분, 반반차는 6시간 30분을 넘는 부분이 출발점입니다.">?</span></span></th>
             <th><span class="th-title">잔근<br>보정</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="이미 신청한 잔근이 계산 결과보다 작거나 다르거나 수동 시뮬레이션이 필요한 경우, 잔근 시간에서 차감할 시간을 입력합니다.">?</span></span></th>
@@ -965,6 +1005,8 @@
     const holidayCache = new Map();
 
     const rowsEl = document.querySelector("#rows");
+    const attendancePanelEl = document.querySelector("#attendancePanel");
+    const workTableEl = document.querySelector(".work-table");
     const pmsHeadEl = document.querySelector("#pmsHead");
     const pmsRowsEl = document.querySelector("#pmsRows");
     const pmsFootEl = document.querySelector("#pmsFoot");
@@ -972,6 +1014,9 @@
     const targetMonthEl = document.querySelector("#targetMonth");
     const optimizeButton = document.querySelector("#optimizeButton");
     const statusBarEl = document.querySelector("#statusBar");
+    const workTableColumns = [...workTableEl.querySelectorAll("col")];
+    const workTableBaseColumnWidths = workTableColumns.map((column) => Number.parseFloat(column.style.width) || 0);
+    const workTableBaseWidth = workTableBaseColumnWidths.reduce((sum, width) => sum + width, 0);
     function pad2(value) {
       return String(value).padStart(2, "0");
     }
@@ -1022,6 +1067,17 @@
       const result = new Date(date);
       result.setDate(result.getDate() + days);
       return result;
+    }
+
+    function fitWorkTableToPanel() {
+      if (!attendancePanelEl || !workTableEl || !workTableBaseWidth) return;
+      const availableWidth = Math.max(0, attendancePanelEl.clientWidth - 2);
+      const scale = Math.max(0.78, Math.min(1, availableWidth / workTableBaseWidth * 0.94));
+      workTableEl.style.setProperty("--work-scale", scale.toFixed(3));
+      workTableEl.style.minWidth = `${Math.round(workTableBaseWidth * scale)}px`;
+      workTableColumns.forEach((column, index) => {
+        column.style.width = `${Math.round(workTableBaseColumnWidths[index] * scale)}px`;
+      });
     }
 
     function parseTimeToSeconds(value) {
@@ -1876,7 +1932,7 @@
           <td><span class="output">${formatMinutes(week.specialMinutes)}</span></td>
           <td><span class="output">${formatMinutes(week.attendanceMinutes)}</span></td>
           <td><span class="output">${formatMinutes(week.indirectWorkMinutes)}</span></td>
-          <td><span class="muted">PMS 근무+근태+간접근무=${formatMinutes(week.pmsWorkMinutes + week.attendanceMinutes + week.indirectWorkMinutes)}</span></td>
+          <td><span class="muted">공수 합계=${formatMinutes(week.pmsWorkMinutes + week.attendanceMinutes + week.indirectWorkMinutes)}</span></td>
         </tr>
       `;
     }
@@ -2157,6 +2213,7 @@
       renderRows(monthResult.weeks);
       renderPmsInputTable(monthResult.weeks);
       renderStatus(monthResult);
+      fitWorkTableToPanel();
     }
 
     function renderOptimizeButton() {
@@ -2205,7 +2262,7 @@
     }
 
     function updateField(index, field, value) {
-      setFieldValue(index, field, value);
+      setFieldValue(index, field, normalizeFieldValue(field, value));
       render();
     }
 
@@ -2220,6 +2277,19 @@
       return seconds == null
         ? `${pad2(hours)}:${pad2(minutes)}`
         : `${pad2(hours)}:${pad2(minutes)}:${pad2(seconds)}`;
+    }
+
+    function normalizeHourMinuteText(value) {
+      const normalized = normalizeTimeText(value);
+      if (!normalized || !normalized.includes(":")) return normalized;
+      const parts = normalized.split(":");
+      return `${parts[0]}:${parts[1]}`;
+    }
+
+    function normalizeFieldValue(field, value) {
+      if (field === "outingStart" || field === "outingEnd") return normalizeHourMinuteText(value);
+      if (field === "start" || field === "end") return normalizeTimeText(value);
+      return value;
     }
 
     function applyPastedGrid(startIndex, startField, text) {
@@ -2242,7 +2312,7 @@
           const value = rawValue.trim();
           if (!value) return;
           if (field === "start" || field === "end" || field === "outingStart" || field === "outingEnd") {
-            day[field] = normalizeTimeText(value);
+            day[field] = normalizeFieldValue(field, value);
           } else if (isMinuteInputField(field)) {
             day[field] = parsePastedMinuteText(value, field);
           }
@@ -2363,8 +2433,11 @@
         });
         document.querySelector("#attendancePanel").classList.toggle("hidden", state.activeTab !== "attendance");
         document.querySelector("#pmsPanel").classList.toggle("hidden", state.activeTab !== "pms");
+        fitWorkTableToPanel();
       });
     });
+
+    window.addEventListener("resize", fitWorkTableToPanel);
 
     optimizeButton.addEventListener("click", toggleAutoOptimize);
     document.querySelector("#sampleButton").addEventListener("click", applySample);
