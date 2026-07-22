@@ -109,6 +109,10 @@
       font-weight: 650;
     }
 
+    .rules-button {
+      align-self: flex-end;
+    }
+
     input,
     select {
       height: 31px;
@@ -907,6 +911,84 @@
       display: none;
     }
 
+    .rules-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(15, 23, 42, 0.42);
+    }
+
+    .rules-modal.open {
+      display: flex;
+    }
+
+    .rules-dialog {
+      width: min(760px, 100%);
+      max-height: min(82vh, 720px);
+      overflow: auto;
+      border: 1px solid #95a3b5;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 18px 48px rgba(15, 23, 42, 0.28);
+    }
+
+    .rules-header {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--line);
+      background: #f8fafc;
+    }
+
+    .rules-header h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .rules-close {
+      width: 31px;
+      padding: 0;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .rules-content {
+      display: grid;
+      gap: 14px;
+      padding: 15px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .rules-section {
+      display: grid;
+      gap: 6px;
+    }
+
+    .rules-section h3 {
+      margin: 0;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .rules-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .rules-section li + li {
+      margin-top: 3px;
+    }
+
     @media (max-width: 980px) {
       .app {
         padding: 11px 9px 62px;
@@ -930,7 +1012,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-12 23:02</span>
+          <span class="version-stamp">마지막 수정 2026-07-23 07:49</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -938,6 +1020,7 @@
         </div>
       </div>
       <div class="toolbar">
+        <button id="rulesButton" class="rules-button" type="button">계산 규칙</button>
         <div class="field">
           <label for="projectCount">프로젝트 수</label>
           <input id="projectCount" type="number" min="1" max="10" step="1" value="2">
@@ -1020,6 +1103,50 @@
     </section>
   </main>
 
+  <div id="rulesModal" class="rules-modal" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+    <div class="rules-dialog">
+      <div class="rules-header">
+        <h2 id="rulesTitle">계산 규칙</h2>
+        <button id="rulesCloseButton" class="rules-close" type="button" aria-label="계산 규칙 닫기">×</button>
+      </div>
+      <div class="rules-content">
+        <section class="rules-section">
+          <h3>기본 입력</h3>
+          <ul>
+            <li>HARU 근태/주차별출퇴근현황의 인정 출근시간, 인정 퇴근시간, 비업무시간을 복사/붙여넣기 합니다.</li>
+            <li>인정 퇴근시간이 00:00:00~05:59:59이면 다음날 새벽 퇴근으로 보고 24시간을 더해 계산합니다.</li>
+            <li>외출 시간은 체크 후 시작/종료를 10분 단위로 입력하며, 인정 출퇴근 범위를 벗어나면 경고합니다.</li>
+          </ul>
+        </section>
+        <section class="rules-section">
+          <h3>근무와 간접근무</h3>
+          <ul>
+            <li>주간 표준 근무 시간은 휴일을 제외한 평일 수 × 480분입니다.</li>
+            <li>연차는 480분, 반차는 240분, 반반차는 120분을 PMS 간접근무로 계산합니다.</li>
+            <li>출장은 하루 480분 근무로 고정하고 PMS 근무와 PMS 근태에 각각 480분을 반영합니다.</li>
+          </ul>
+        </section>
+        <section class="rules-section">
+          <h3>잔근과 특근</h3>
+          <ul>
+            <li>평일 잔근은 10분 단위로 신청하며 최소 60분, 최대 인정 잔근은 하루 360분입니다.</li>
+            <li>주간 잔근 인정 합계는 최대 720분입니다. 자동 최적화가 켜져 있으면 한도와 PMS 공수 조건을 함께 반영합니다.</li>
+            <li>잔근 인정 후 PMS 근무+근태+간접근무가 하루 480분 이상 남도록 제한합니다.</li>
+            <li>특근은 휴일에 적용하며 신청 구간이 4시간 30분 이상일 때 최소 240분, 최대 480분까지 인정합니다.</li>
+          </ul>
+        </section>
+        <section class="rules-section">
+          <h3>PMS 배분</h3>
+          <ul>
+            <li>PMS 근태, 잔근, 특근은 해당 날짜에 체크된 프로젝트 하나에 전체 배정됩니다.</li>
+            <li>PMS 근무는 월간 참여율 목표에 맞춰 배분하되, 주간 공수 달성 확인에는 월 밖 날짜도 포함합니다.</li>
+            <li>월간 프로젝트 참여율 배분 계산에는 선택한 월 밖 날짜를 제외합니다.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
   <div id="statusBar" class="status-bar" aria-live="polite"></div>
 
   <script>
@@ -1082,6 +1209,9 @@
     const targetMonthEl = document.querySelector("#targetMonth");
     const optimizeButton = document.querySelector("#optimizeButton");
     const statusBarEl = document.querySelector("#statusBar");
+    const rulesButton = document.querySelector("#rulesButton");
+    const rulesModal = document.querySelector("#rulesModal");
+    const rulesCloseButton = document.querySelector("#rulesCloseButton");
     const outingTimePickerEl = document.createElement("div");
     let activeOutingTimePicker = null;
     const workTableColumns = [...workTableEl.querySelectorAll("col")];
@@ -2299,6 +2429,16 @@
       optimizeButton.setAttribute("aria-pressed", String(state.autoOptimizeEnabled));
     }
 
+    function openRulesModal() {
+      rulesModal.classList.add("open");
+      rulesCloseButton.focus();
+    }
+
+    function closeRulesModal() {
+      rulesModal.classList.remove("open");
+      rulesButton.focus();
+    }
+
     function setFieldValue(index, field, value) {
       const day = state.days[index];
       if (field === "workType") {
@@ -2681,6 +2821,16 @@
     window.addEventListener("resize", fitWorkTableToPanel);
 
     optimizeButton.addEventListener("click", toggleAutoOptimize);
+    rulesButton.addEventListener("click", openRulesModal);
+    rulesCloseButton.addEventListener("click", closeRulesModal);
+    rulesModal.addEventListener("click", (event) => {
+      if (event.target === rulesModal) closeRulesModal();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && rulesModal.classList.contains("open")) {
+        closeRulesModal();
+      }
+    });
     document.querySelector("#sampleButton").addEventListener("click", applySample);
     document.querySelector("#clearButton").addEventListener("click", () => setMonth(parseMonthValue(targetMonthEl.value)));
 
