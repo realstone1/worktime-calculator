@@ -1012,7 +1012,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-23 07:49</span>
+          <span class="version-stamp">마지막 수정 2026-07-28 07:50</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -1066,7 +1066,7 @@
         <thead>
           <tr>
             <th><span class="th-title">일자</span><span class="th-unit">[월/일] <span class="th-help" tabindex="0" data-help="대상 월을 포함하는 전체 주 범위로 자동 표시되는 날짜입니다. 월 밖 날짜는 주간 확인에만 사용합니다.">?</span></span></th>
-            <th><span class="th-title">근태</span><span class="th-unit">[구분] <span class="th-help" tabindex="0" data-help="출근, 출장, 연차, 반차, 반반차, 휴일, 특근 중 하나를 선택합니다. 공가나 병가는 같은 시간의 연차/반차/반반차로 입력합니다. 외출은 외출 시간 칸의 체크박스로 선택합니다.">?</span></span></th>
+            <th><span class="th-title">근태</span><span class="th-unit">[구분] <span class="th-help" tabindex="0" data-help="출근, 출장, 교육(종일), 교육(시간), 연차, 반차, 반반차, 휴일, 특근 중 하나를 선택합니다. 공가나 병가는 같은 시간의 연차/반차/반반차로 입력합니다. 외출은 외출 시간 칸의 체크박스로 선택합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>출근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 출근시간을 24시간 형식으로 입력합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>퇴근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 퇴근시간을 입력합니다. 자정 이후 새벽 퇴근은 24:00:00~29:59:59 같은 누적 시간이나 00:00:00~05:59:59 같은 일반 시각 모두 입력할 수 있습니다. 일반 시각으로 입력한 새벽 퇴근값은 계산 시 자동으로 24시간을 더합니다.">?</span></span></th>
             <th><span class="th-title">비업무<br>시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="근무 중 업무로 인정되지 않는 시간을 분 단위로 입력합니다. HARU에서 복사한 값이 1000 이상이면 뒤의 0 두 개를 제외해 분 단위로 환산합니다.">?</span></span></th>
@@ -1078,11 +1078,11 @@
             <th><span class="th-title">잔근<br>인정 시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="최종 잔근 인정 시간입니다. 실제 잔근 시간에서 잔근 보정을 먼저 차감하고, 잔근 자동 최적화 시 주 720분 한도와 PMS 공수 조건에 따른 잔근 조정을 반영합니다. 잔근 인정 후 PMS 근무+근태+간접근무가 480분 이상 남도록 제한하며, 이후 10분 단위, 최소 1시간, 법정 휴게시간 차감을 적용합니다.">?</span></span></th>
             <th><span class="th-title">잔근 신청<br>시작 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="잔근 인정 시간과 법정 휴게시간 차감을 기준으로 잔근 신청 종료 시간에서 역산한 신청 시작 시각입니다.">?</span></span></th>
             <th><span class="th-title">잔근 신청<br>종료 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="인정 퇴근시간 이하에서 10분 단위로 내림한 잔근 신청 종료 시각입니다.">?</span></span></th>
-            <th><span class="th-title">PMS<br>근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 근무 공수로 입력 가능한 분입니다. 체류시간에서 잔근 인정 시간과 외출 PMS 근태를 뺀 값이며, 연차/반차/반반차의 간접근무는 별도 열로 계산합니다.">?</span></span></th>
+            <th><span class="th-title">PMS<br>근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 근무 공수로 입력 가능한 분입니다. 체류시간에서 잔근 인정 시간, 외출 PMS 근태, 교육(시간) 간접근무를 뺀 값입니다. 교육(종일)은 PMS 근무를 0분으로 계산합니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>잔근</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 잔근으로 입력할 잔근 인정 시간입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>특근</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="휴일 특근으로 PMS에 입력할 인정 특근 시간입니다. 인정 출근시간은 다음 10분 단위로 올림하고 인정 퇴근시간은 10분 단위로 내린 신청 구간을 기준으로 계산합니다. 총 신청 구간이 4시간 30분 이상이어야 휴게 30분 차감 후 인정 240분을 받을 수 있고, 최대 인정 시간은 480분입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>근태</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="출장 또는 외출처럼 PMS 근태 항목에 입력해야 하는 인정 시간입니다. 외출 체크가 켜진 날은 외출 시간만큼 PMS 근무에서 빠지고 PMS 근태로 계산됩니다.">?</span></span></th>
-            <th><span class="th-title">PMS<br>간접 근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="연차, 반차, 반반차처럼 PMS 간접 근무로 입력해야 하는 시간입니다. 연차는 480분, 반차는 240분, 반반차는 120분으로 계산합니다.">?</span></span></th>
+            <th><span class="th-title">PMS<br>간접 근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="교육, 연차, 반차, 반반차처럼 PMS 간접 근무로 입력해야 하는 시간입니다. 교육(종일)과 연차는 480분, 교육(시간)은 입력한 교육 시간, 반차는 240분, 반반차는 120분으로 계산합니다.">?</span></span></th>
             <th><span class="th-title">비고</span><span class="th-unit">[-] <span class="th-help" tabindex="0" data-help="해당 행 계산에 필요한 참고 사항이나 미정 규칙을 표시합니다.">?</span></span></th>
           </tr>
         </thead>
@@ -1122,8 +1122,11 @@
           <h3>근무와 간접근무</h3>
           <ul>
             <li>주간 표준 근무 시간은 휴일을 제외한 평일 수 × 480분입니다.</li>
-            <li>연차는 480분, 반차는 240분, 반반차는 120분을 PMS 간접근무로 계산합니다.</li>
-            <li>출장은 하루 480분 근무로 고정하고 PMS 근무와 PMS 근태에 각각 480분을 반영합니다.</li>
+            <li>교육(종일)과 연차는 480분, 교육(시간)은 입력한 교육 시간, 반차는 240분, 반반차는 120분을 PMS 간접근무로 계산합니다.</li>
+            <li>교육(종일)은 체류 시간 중 교육 8시간과 법정휴게 1시간을 먼저 제외하고 나머지 시간만 잔근 신청 대상으로 봅니다.</li>
+            <li>교육(종일)의 PMS 근무는 0분이며, 교육과 잔근을 제외하고 남는 시간은 PMS 근무로 배분하지 않습니다.</li>
+            <li>교육(시간)은 교육 시간만 PMS 근무에서 빼서 간접근무로 옮기고, 나머지 시간은 기존 PMS 근무 계산에 남깁니다.</li>
+            <li>출장은 하루 480분 근무로 고정하고 PMS 근태에 480분을 반영합니다.</li>
           </ul>
         </section>
         <section class="rules-section">
@@ -1170,8 +1173,9 @@
       holidayCountryCode: "KR",
       holidayApiBase: "https://date.nager.at/api/v3/PublicHolidays",
       weekdays: ["일", "월", "화", "수", "목", "금", "토"],
-      workTypes: ["출근", "출장", "연차", "반차", "반반차", "휴일", "특근"],
+      workTypes: ["출근", "출장", "교육(종일)", "교육(시간)", "연차", "반차", "반반차", "휴일", "특근"],
       indirectWorkMinutesByType: {
+        "교육(종일)": 480,
         "연차": 480,
         "휴가": 480,
         "반차": 240,
@@ -1352,11 +1356,11 @@
     }
 
     function isClockWorkType(type) {
-      return type === "출근" || type === "반차" || type === "반반차" || type === "특근";
+      return type === "출근" || type === "교육(종일)" || type === "교육(시간)" || type === "반차" || type === "반반차" || type === "특근";
     }
 
     function canUseOuting(day) {
-      return day.workType === "출근" || day.workType === "반차" || day.workType === "반반차";
+      return day.workType === "출근" || day.workType === "교육(시간)" || day.workType === "반차" || day.workType === "반반차";
     }
 
     function indirectWorkMinutesForType(type) {
@@ -1696,6 +1700,8 @@
         day.outingStart = "";
         day.outingEnd = "";
         day.outingEnabled = false;
+        day.educationStart = "";
+        day.educationEnd = "";
         day.adjustmentMinutes = 0;
       });
       state.optimizedMinutes = Array(state.days.length).fill(null);
@@ -1733,11 +1739,13 @@
         inTargetMonth: state.targetMonth ? sameMonth(date, parseMonthValue(state.targetMonth)) : true,
         workType: weekend ? "휴일" : "출근",
         start: weekend ? "" : "08:00",
-        end: weekend ? "" : "18:00",
+        end: weekend ? "" : "17:00",
         nonWorkMinutes: 0,
         outingEnabled: false,
         outingStart: "",
         outingEnd: "",
+        educationStart: "",
+        educationEnd: "",
         adjustmentMinutes: 0
       };
     }
@@ -1768,7 +1776,12 @@
       const holidayName = holidayNameForDate(day.date);
       if (holidayName) note.push(`공휴일: ${holidayName}`);
       const isOfficialHolidayWork = Boolean(holidayName) && canUseOuting(day);
-      const indirectWorkMinutes = indirectWorkMinutesForType(day.workType);
+      const isFullDayTraining = day.workType === "교육(종일)";
+      const isTimedTraining = day.workType === "교육(시간)";
+      let educationMinutes = 0;
+      let educationStartSeconds = null;
+      let educationEndSeconds = null;
+      let indirectWorkMinutes = indirectWorkMinutesForType(day.workType);
       const base = {
         index,
         targetDay: isTargetDay(day, index),
@@ -1813,38 +1826,71 @@
         return base;
       }
 
+      if (isTimedTraining) {
+        educationStartSeconds = parseWorkdayTimeToSeconds(day.educationStart);
+        educationEndSeconds = parseWorkdayTimeToSeconds(day.educationEnd);
+        if (educationStartSeconds != null && educationEndSeconds != null && educationEndSeconds > educationStartSeconds) {
+          educationMinutes = roundPmsMinutes(educationEndSeconds - educationStartSeconds);
+          indirectWorkMinutes += educationMinutes;
+          base.indirectWorkMinutes = indirectWorkMinutes;
+          note.push(`교육 시간 ${day.educationStart}-${day.educationEnd}`);
+          if (educationStartSeconds < startSeconds || educationEndSeconds > endSeconds) {
+            note.push("경고: 교육 시간이 인정 출퇴근 범위 밖입니다");
+          }
+        } else {
+          note.push("교육 시간 필요");
+        }
+      }
+
       const staySeconds = Math.max(0, endSeconds - startSeconds - nonWorkSeconds);
       const rawStaySeconds = Math.max(0, endSeconds - startSeconds);
       const breakSeconds = breakSecondsForStay(staySeconds);
       const workSeconds = Math.max(0, staySeconds - breakSeconds);
       const roundedWorkMinutes = roundPmsMinutes(workSeconds);
       const directWorkTargetMinutes = Math.max(0, CONFIG.regularMinutes - indirectWorkMinutes);
+      const fullDayTrainingBaseSeconds = CONFIG.regularMinutes * CONFIG.minute + CONFIG.hour;
       const indirectDayOvertimeBaseSeconds = directWorkTargetMinutes * CONFIG.minute
         + breakSecondsForStay(directWorkTargetMinutes * CONFIG.minute);
       const actualOvertimeSeconds = isOfficialHolidayWork
         ? workSeconds
-        : indirectWorkMinutes > 0
+        : isFullDayTraining
+          ? Math.max(0, staySeconds - fullDayTrainingBaseSeconds)
+        : indirectWorkMinutes > 0 && !isTimedTraining
           ? Math.max(0, staySeconds - indirectDayOvertimeBaseSeconds)
           : Math.max(0, endSeconds - startSeconds - CONFIG.overtimeBaseHours * CONFIG.hour - nonWorkSeconds);
       const overtimeApplicationWindowSeconds = isOfficialHolidayWork
         ? rawStaySeconds
-        : indirectWorkMinutes > 0
+        : isFullDayTraining
+          ? Math.max(0, rawStaySeconds - fullDayTrainingBaseSeconds)
+        : indirectWorkMinutes > 0 && !isTimedTraining
           ? Math.max(0, rawStaySeconds - indirectDayOvertimeBaseSeconds)
           : Math.max(0, endSeconds - startSeconds - CONFIG.overtimeBaseHours * CONFIG.hour);
 
       let outingAttendanceMinutes = 0;
+      let outingStartSeconds = null;
+      let outingEndSeconds = null;
       if (day.outingEnabled && canUseOuting(day)) {
-        const outingStart = parseWorkdayTimeToSeconds(day.outingStart);
-        const outingEnd = parseWorkdayTimeToSeconds(day.outingEnd);
-        if (outingStart != null && outingEnd != null && outingEnd > outingStart) {
-          if (outingStart < startSeconds || outingEnd > endSeconds) {
+        outingStartSeconds = parseWorkdayTimeToSeconds(day.outingStart);
+        outingEndSeconds = parseWorkdayTimeToSeconds(day.outingEnd);
+        if (outingStartSeconds != null && outingEndSeconds != null && outingEndSeconds > outingStartSeconds) {
+          if (outingStartSeconds < startSeconds || outingEndSeconds > endSeconds) {
             note.push("경고: 외출 시간이 인정 출퇴근 범위 밖입니다");
           }
-          const outingStaySeconds = outingEnd - outingStart;
+          const outingStaySeconds = outingEndSeconds - outingStartSeconds;
           outingAttendanceMinutes = roundPmsMinutes(Math.max(0, outingStaySeconds - breakSecondsForStay(outingStaySeconds)));
         } else {
           note.push("외출 시간 필요");
         }
+      }
+      if (
+        isTimedTraining
+        && educationMinutes > 0
+        && outingStartSeconds != null
+        && outingEndSeconds != null
+        && outingEndSeconds > educationStartSeconds
+        && outingStartSeconds < educationEndSeconds
+      ) {
+        note.push("경고: 외출 시간과 교육 시간이 겹칩니다");
       }
 
       if (day.workType === "특근") {
@@ -1874,7 +1920,9 @@
       );
       const pmsWorkFloorRequestLimit = isOfficialHolidayWork
         ? rawMaxRequestMinutes
-        : floorToStepMinutes(Math.max(0, roundedWorkMinutes - directWorkTargetMinutes));
+        : isTimedTraining
+          ? floorToStepMinutes(Math.max(0, roundedWorkMinutes - CONFIG.regularMinutes))
+          : floorToStepMinutes(Math.max(0, roundedWorkMinutes - directWorkTargetMinutes));
       const cappedMaxRequestMinutes = isOfficialHolidayWork
         ? rawMaxRequestMinutes
         : Math.min(CONFIG.maxWeekdayOvertimeRequestMinutes, rawMaxRequestMinutes, pmsWorkFloorRequestLimit);
@@ -1887,7 +1935,9 @@
 
       const pmsMinutes = isOfficialHolidayWork
         ? 0
-        : Math.max(0, roundedWorkMinutes - requestMinutes - outingAttendanceMinutes);
+        : isFullDayTraining
+          ? 0
+          : Math.max(0, roundedWorkMinutes - requestMinutes - outingAttendanceMinutes - educationMinutes);
       const requestApplicationMinutes = requestApplicationDurationMinutes(
         requestMinutes,
         overtimeApplicationWindowSeconds,
@@ -1911,6 +1961,7 @@
       base.shortageImpactMinutes = maxRequestMinutes - requestMinutes;
       if (isOfficialHolidayWork) note.push("공휴일 근무는 잔근으로 계산");
       if (outingAttendanceMinutes > 0) note.push(`외출 근태 ${outingAttendanceMinutes}분`);
+      if (isFullDayTraining) note.push("교육/잔근 제외 잔여 시간은 PMS 근무 미배분");
       if (indirectWorkMinutes > 0) note.push(`${day.workType} 간접 근무 ${indirectWorkMinutes}분`);
       return base;
     }
@@ -2447,12 +2498,14 @@
         }
         day.workType = value;
         if (value === "출장" || value === "연차" || value === "휴가" || value === "휴일" || value === "특근") {
-          day.start = value === "출장" ? "09:00" : "";
-          day.end = value === "출장" ? "18:00" : "";
+          day.start = value === "출장" ? "08:00" : "";
+          day.end = value === "출장" ? "17:00" : "";
           day.nonWorkMinutes = 0;
           day.outingEnabled = false;
           day.outingStart = "";
           day.outingEnd = "";
+          day.educationStart = "";
+          day.educationEnd = "";
           day.adjustmentMinutes = 0;
         }
         if (!canUseOuting(day)) {
@@ -2460,9 +2513,17 @@
           day.outingStart = "";
           day.outingEnd = "";
         }
-        if ((value === "출근" || value === "반차" || value === "반반차") && (!day.start || !day.end)) {
+        if (value !== "교육(시간)") {
+          day.educationStart = "";
+          day.educationEnd = "";
+        }
+        if ((value === "출근" || value === "교육(종일)" || value === "교육(시간)" || value === "반차" || value === "반반차") && (!day.start || !day.end)) {
           day.start = "08:00";
-          day.end = "18:00";
+          day.end = "17:00";
+        }
+        if (value === "교육(시간)" && (!day.educationStart || !day.educationEnd)) {
+          day.educationStart = day.start || "08:00";
+          day.educationEnd = day.end || "17:00";
         }
       } else if (field === "outingEnabled") {
         day.outingEnabled = Boolean(value);
@@ -2504,7 +2565,7 @@
     }
 
     function normalizeFieldValue(field, value) {
-      if (field === "outingStart" || field === "outingEnd") return normalizeHourMinuteText(value);
+      if (field === "outingStart" || field === "outingEnd" || field === "educationStart" || field === "educationEnd") return normalizeHourMinuteText(value);
       if (field === "start" || field === "end") return normalizeTimeText(value);
       return value;
     }
@@ -2549,6 +2610,27 @@
 
     function outingPickerParts(day, field) {
       const selectedSeconds = defaultOutingPickerSeconds(day, field);
+      return {
+        hour: Math.max(6, Math.min(29, Math.floor(selectedSeconds / CONFIG.hour))),
+        minute: Math.max(0, Math.min(50, Math.floor((selectedSeconds % CONFIG.hour) / CONFIG.minute / 10) * 10))
+      };
+    }
+
+    function defaultEducationPickerSeconds(day, field) {
+      const current = parseWorkdayTimeToSeconds(day[field]);
+      if (current != null) return snapSecondsToTenMinutes(current);
+      if (field === "educationEnd") {
+        const end = parseEndTimeToSeconds(day.end);
+        if (end != null) return snapSecondsToTenMinutes(end, "floor");
+        return 17 * CONFIG.hour;
+      }
+      const start = parseTimeToSeconds(day.start);
+      if (start != null) return snapSecondsToTenMinutes(start, "ceil");
+      return 8 * CONFIG.hour;
+    }
+
+    function educationPickerParts(day, field) {
+      const selectedSeconds = defaultEducationPickerSeconds(day, field);
       return {
         hour: Math.max(6, Math.min(29, Math.floor(selectedSeconds / CONFIG.hour))),
         minute: Math.max(0, Math.min(50, Math.floor((selectedSeconds % CONFIG.hour) / CONFIG.minute / 10) * 10))
@@ -2619,16 +2701,43 @@
       outingTimePickerEl.classList.add("open");
     }
 
+    function openEducationRangePicker(index, anchor) {
+      const day = state.days[index];
+      if (!day || day.workType !== "교육(시간)") return;
+      const start = educationPickerParts(day, "educationStart");
+      const end = educationPickerParts(day, "educationEnd");
+
+      activeOutingTimePicker = { index, mode: "educationRange" };
+      outingTimePickerEl.innerHTML = `
+        <div class="time-picker-title">교육 시간 선택</div>
+        <div class="time-picker-controls range">
+          ${timePickerRow("시작", "start", start.hour, start.minute)}
+          ${timePickerRow("종료", "end", end.hour, end.minute)}
+        </div>
+        <div class="time-picker-actions">
+          <button type="button" data-time-picker-close>닫기</button>
+          <button class="primary" type="button" data-time-picker-apply>적용</button>
+        </div>
+      `;
+      positionOutingTimePicker(anchor);
+      outingTimePickerEl.classList.add("open");
+    }
+
     function applyOutingTimePicker() {
       if (!activeOutingTimePicker) return;
-      if (activeOutingTimePicker.mode === "range") {
+      if (activeOutingTimePicker.mode === "range" || activeOutingTimePicker.mode === "educationRange") {
         const startHour = Number(outingTimePickerEl.querySelector('[data-time-picker-hour="start"]')?.value);
         const startMinute = Number(outingTimePickerEl.querySelector('[data-time-picker-minute="start"]')?.value);
         const endHour = Number(outingTimePickerEl.querySelector('[data-time-picker-hour="end"]')?.value);
         const endMinute = Number(outingTimePickerEl.querySelector('[data-time-picker-minute="end"]')?.value);
         if (![startHour, startMinute, endHour, endMinute].every(Number.isFinite)) return;
-        setFieldValue(activeOutingTimePicker.index, "outingStart", `${pad2(startHour)}:${pad2(startMinute)}`);
-        setFieldValue(activeOutingTimePicker.index, "outingEnd", `${pad2(endHour)}:${pad2(endMinute)}`);
+        if (activeOutingTimePicker.mode === "educationRange") {
+          setFieldValue(activeOutingTimePicker.index, "educationStart", `${pad2(startHour)}:${pad2(startMinute)}`);
+          setFieldValue(activeOutingTimePicker.index, "educationEnd", `${pad2(endHour)}:${pad2(endMinute)}`);
+        } else {
+          setFieldValue(activeOutingTimePicker.index, "outingStart", `${pad2(startHour)}:${pad2(startMinute)}`);
+          setFieldValue(activeOutingTimePicker.index, "outingEnd", `${pad2(endHour)}:${pad2(endMinute)}`);
+        }
       } else {
         const hour = Number(outingTimePickerEl.querySelector('[data-time-picker-hour="single"]')?.value);
         const minute = Number(outingTimePickerEl.querySelector('[data-time-picker-minute="single"]')?.value);
@@ -2713,6 +2822,13 @@
       if (outingInput && !outingInput.disabled) {
         const index = Number(outingInput.closest("tr").dataset.index);
         openOutingTimePicker(index, outingInput.dataset.field, outingInput);
+        return;
+      }
+
+      const workTypeSelect = event.target.closest('[data-field="workType"]');
+      if (workTypeSelect && workTypeSelect.value === "교육(시간)") {
+        const index = Number(workTypeSelect.closest("tr").dataset.index);
+        openEducationRangePicker(index, workTypeSelect);
       }
     });
 
@@ -2728,6 +2844,13 @@
           const row = rowsEl.querySelector(`tr[data-index="${index}"]`);
           const input = row?.querySelector('[data-field="outingStart"]');
           if (input && !input.disabled) openOutingRangePicker(index, input);
+        }, 0);
+      }
+      if (field === "workType" && value === "교육(시간)") {
+        window.setTimeout(() => {
+          const row = rowsEl.querySelector(`tr[data-index="${index}"]`);
+          const select = row?.querySelector('[data-field="workType"]');
+          if (select) openEducationRangePicker(index, select);
         }, 0);
       }
     });
@@ -2746,6 +2869,7 @@
       if (!activeOutingTimePicker) return;
       if (outingTimePickerEl.contains(event.target)) return;
       if (event.target.closest(".outing-time")) return;
+      if (event.target.closest('[data-field="workType"]')) return;
       closeOutingTimePicker();
     });
 
