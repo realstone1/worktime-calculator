@@ -1012,7 +1012,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-28 07:50</span>
+          <span class="version-stamp">마지막 수정 2026-07-29 13:48</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -1070,7 +1070,7 @@
             <th><span class="th-title">인정<br>출근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 출근시간을 24시간 형식으로 입력합니다.">?</span></span></th>
             <th><span class="th-title">인정<br>퇴근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 퇴근시간을 입력합니다. 자정 이후 새벽 퇴근은 24:00:00~29:59:59 같은 누적 시간이나 00:00:00~05:59:59 같은 일반 시각 모두 입력할 수 있습니다. 일반 시각으로 입력한 새벽 퇴근값은 계산 시 자동으로 24시간을 더합니다.">?</span></span></th>
             <th><span class="th-title">비업무<br>시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="근무 중 업무로 인정되지 않는 시간을 분 단위로 입력합니다. HARU에서 복사한 값이 1000 이상이면 뒤의 0 두 개를 제외해 분 단위로 환산합니다.">?</span></span></th>
-            <th><span class="th-title">외출 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 시작시간과 종료시간을 10분 단위로 입력합니다. 외출 시간은 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
+            <th><span class="th-title">외출 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 시작시간과 종료시간을 10분 단위로 입력합니다. 외출 시간은 법정휴게 차감 없이 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
             <th><span class="th-title">체류시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="인정 퇴근시간에서 인정 출근시간, 비업무시간, 휴게시간을 뺀 전체 업무시간입니다. 잔근 시간도 포함합니다.">?</span></span></th>
             <th><span class="th-title">실제<br>잔근 시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="출근일은 인정 출퇴근 간격이 9시간을 넘는 부분이 출발점입니다. 간접근무가 있는 날은 직접 근무 기준 시간과 그 구간의 휴게시간을 뺀 나머지입니다. 반차는 4시간 30분, 반반차는 6시간 30분을 넘는 부분이 출발점입니다.">?</span></span></th>
             <th><span class="th-title">잔근<br>보정</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="이미 신청한 잔근이 계산 결과보다 작거나 다르거나 수동 시뮬레이션이 필요한 경우, 잔근 시간에서 차감할 시간을 입력합니다.">?</span></span></th>
@@ -1081,7 +1081,7 @@
             <th><span class="th-title">PMS<br>근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 근무 공수로 입력 가능한 분입니다. 체류시간에서 잔근 인정 시간, 외출 PMS 근태, 교육(시간) 간접근무를 뺀 값입니다. 교육(종일)은 PMS 근무를 0분으로 계산합니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>잔근</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 잔근으로 입력할 잔근 인정 시간입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>특근</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="휴일 특근으로 PMS에 입력할 인정 특근 시간입니다. 인정 출근시간은 다음 10분 단위로 올림하고 인정 퇴근시간은 10분 단위로 내린 신청 구간을 기준으로 계산합니다. 총 신청 구간이 4시간 30분 이상이어야 휴게 30분 차감 후 인정 240분을 받을 수 있고, 최대 인정 시간은 480분입니다.">?</span></span></th>
-            <th><span class="th-title">PMS<br>근태</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="출장 또는 외출처럼 PMS 근태 항목에 입력해야 하는 인정 시간입니다. 외출 체크가 켜진 날은 외출 시간만큼 PMS 근무에서 빠지고 PMS 근태로 계산됩니다.">?</span></span></th>
+            <th><span class="th-title">PMS<br>근태</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="출장 또는 외출처럼 PMS 근태 항목에 입력해야 하는 인정 시간입니다. 외출 체크가 켜진 날은 외출 시간만큼 법정휴게 차감 없이 PMS 근무에서 빠지고 PMS 근태로 계산됩니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>간접 근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="교육, 연차, 반차, 반반차처럼 PMS 간접 근무로 입력해야 하는 시간입니다. 교육(종일)과 연차는 480분, 교육(시간)은 입력한 교육 시간, 반차는 240분, 반반차는 120분으로 계산합니다.">?</span></span></th>
             <th><span class="th-title">비고</span><span class="th-unit">[-] <span class="th-help" tabindex="0" data-help="해당 행 계산에 필요한 참고 사항이나 미정 규칙을 표시합니다.">?</span></span></th>
           </tr>
@@ -1116,6 +1116,7 @@
             <li>HARU 근태/주차별출퇴근현황의 인정 출근시간, 인정 퇴근시간, 비업무시간을 복사/붙여넣기 합니다.</li>
             <li>인정 퇴근시간이 00:00:00~05:59:59이면 다음날 새벽 퇴근으로 보고 24시간을 더해 계산합니다.</li>
             <li>외출 시간은 체크 후 시작/종료를 10분 단위로 입력하며, 인정 출퇴근 범위를 벗어나면 경고합니다.</li>
+            <li>외출 시간은 법정휴게 차감 없이 PMS 근태로 옮기고, 법정휴게는 PMS 근무 계산에만 반영합니다.</li>
           </ul>
         </section>
         <section class="rules-section">
@@ -1877,7 +1878,7 @@
             note.push("경고: 외출 시간이 인정 출퇴근 범위 밖입니다");
           }
           const outingStaySeconds = outingEndSeconds - outingStartSeconds;
-          outingAttendanceMinutes = roundPmsMinutes(Math.max(0, outingStaySeconds - breakSecondsForStay(outingStaySeconds)));
+          outingAttendanceMinutes = roundPmsMinutes(outingStaySeconds);
         } else {
           note.push("외출 시간 필요");
         }
