@@ -1012,7 +1012,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-29 13:48</span>
+          <span class="version-stamp">마지막 수정 2026-07-29 14:00</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -1078,7 +1078,7 @@
             <th><span class="th-title">잔근<br>인정 시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="최종 잔근 인정 시간입니다. 실제 잔근 시간에서 잔근 보정을 먼저 차감하고, 잔근 자동 최적화 시 주 720분 한도와 PMS 공수 조건에 따른 잔근 조정을 반영합니다. 잔근 인정 후 PMS 근무+근태+간접근무가 480분 이상 남도록 제한하며, 이후 10분 단위, 최소 1시간, 법정 휴게시간 차감을 적용합니다.">?</span></span></th>
             <th><span class="th-title">잔근 신청<br>시작 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="잔근 인정 시간과 법정 휴게시간 차감을 기준으로 잔근 신청 종료 시간에서 역산한 신청 시작 시각입니다.">?</span></span></th>
             <th><span class="th-title">잔근 신청<br>종료 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="인정 퇴근시간 이하에서 10분 단위로 내림한 잔근 신청 종료 시각입니다.">?</span></span></th>
-            <th><span class="th-title">PMS<br>근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 근무 공수로 입력 가능한 분입니다. 체류시간에서 잔근 인정 시간, 외출 PMS 근태, 교육(시간) 간접근무를 뺀 값입니다. 교육(종일)은 PMS 근무를 0분으로 계산합니다.">?</span></span></th>
+            <th><span class="th-title">PMS<br>체류</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS 입력 기준 체류 합계입니다. PMS 근무, PMS 근태, PMS 간접 근무를 더한 값입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>잔근</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 잔근으로 입력할 잔근 인정 시간입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>특근</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="휴일 특근으로 PMS에 입력할 인정 특근 시간입니다. 인정 출근시간은 다음 10분 단위로 올림하고 인정 퇴근시간은 10분 단위로 내린 신청 구간을 기준으로 계산합니다. 총 신청 구간이 4시간 30분 이상이어야 휴게 30분 차감 후 인정 240분을 받을 수 있고, 최대 인정 시간은 480분입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>근태</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="출장 또는 외출처럼 PMS 근태 항목에 입력해야 하는 인정 시간입니다. 외출 체크가 켜진 날은 외출 시간만큼 법정휴게 차감 없이 PMS 근무에서 빠지고 PMS 근태로 계산됩니다.">?</span></span></th>
@@ -2184,7 +2184,7 @@
           <td><span class="output ${overtimeWithinLimit ? "good" : "bad"}">${formatMinutes(week.overtimeMinutes)}</span></td>
           <td></td>
           <td></td>
-          <td><span class="output">${formatMinutes(week.pmsWorkMinutes)}</span></td>
+          <td><span class="output">${formatMinutes(week.pmsWorkMinutes + week.attendanceMinutes + week.indirectWorkMinutes)}</span></td>
           <td><span class="output">${formatMinutes(week.overtimeMinutes)}</span></td>
           <td><span class="output">${formatMinutes(week.specialMinutes)}</span></td>
           <td><span class="output">${formatMinutes(week.attendanceMinutes)}</span></td>
@@ -2254,7 +2254,7 @@
           <td class="${isAdjustedOvertime ? "adjusted-overtime-cell" : ""}"><span class="output">${formatMinutes(result.requestMinutes)}</span></td>
           <td><span class="output">${result.requestStart || "-"}</span></td>
           <td><span class="output">${result.requestEnd || "-"}</span></td>
-          <td><span class="output">${formatMinutes(result.pmsMinutes)}</span></td>
+          <td><span class="output">${formatMinutes(result.pmsMinutes + result.attendanceMinutes + result.indirectWorkMinutes)}</span></td>
           <td><span class="output">${formatMinutes(result.overtimePmsMinutes)}</span></td>
           <td><span class="output">${formatMinutes(result.specialMinutes)}</span></td>
           <td><span class="output">${formatMinutes(result.attendanceMinutes)}</span></td>
