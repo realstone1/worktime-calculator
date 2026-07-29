@@ -1012,7 +1012,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-29 14:00</span>
+          <span class="version-stamp">마지막 수정 2026-07-29 14:48</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -1540,7 +1540,7 @@
 
       weeks.forEach((week) => {
         let weekApplied = week.days.reduce((sum, result) => (
-          sum + allocatedWorkForResult(result) + assignedAttendanceForResult(result)
+          sum + allocatedWorkForResult(result) + assignedAttendanceForResult(result) + result.indirectWorkMinutes
         ), 0);
         let weekShortage = Math.max(0, week.targetMinutes - weekApplied);
         if (weekShortage <= 0) return;
@@ -1608,9 +1608,8 @@
       return Math.ceil(seconds / stepSeconds) * stepSeconds;
     }
 
-    function requestableFromActual(actualOvertimeSeconds, adjustmentMinutes) {
-      const adjustedMinutes = actualOvertimeSeconds / CONFIG.minute - (Number(adjustmentMinutes) || 0);
-      const maxApplicationMinutes = floorToStepMinutes(adjustedMinutes);
+    function requestableFromActual(actualOvertimeSeconds) {
+      const maxApplicationMinutes = floorToStepMinutes(actualOvertimeSeconds / CONFIG.minute);
       let bestRequestMinutes = 0;
       for (let minutes = maxApplicationMinutes; minutes >= CONFIG.minOvertimeRequestMinutes; minutes -= CONFIG.overtimeStepMinutes) {
         const requestableMinutes = requestMinutesFromApplicationDuration(minutes);
@@ -1625,10 +1624,9 @@
       return Math.max(0, applicationMinutes - breakSecondsForStay(applicationMinutes * CONFIG.minute) / CONFIG.minute);
     }
 
-    function requestApplicationDurationMinutes(requestMinutes, actualOvertimeSeconds, adjustmentMinutes) {
+    function requestApplicationDurationMinutes(requestMinutes, actualOvertimeSeconds) {
       if (requestMinutes <= 0) return 0;
-      const adjustedMinutes = actualOvertimeSeconds / CONFIG.minute - (Number(adjustmentMinutes) || 0);
-      const maxApplicationMinutes = floorToStepMinutes(adjustedMinutes);
+      const maxApplicationMinutes = floorToStepMinutes(actualOvertimeSeconds / CONFIG.minute);
       let exactMinutes = null;
       let fallback = { applicationMinutes: requestMinutes, requestableMinutes: -1 };
       for (let minutes = maxApplicationMinutes; minutes >= 0; minutes -= CONFIG.overtimeStepMinutes) {
@@ -1915,10 +1913,11 @@
       }
 
       const requestEndSeconds = overtimeApplicationWindowSeconds > 0 ? floorSecondsToStep(endSeconds) : null;
-      const rawMaxRequestMinutes = Math.min(
-        requestableFromActual(overtimeApplicationWindowSeconds, adjustmentMinutes),
+      const unadjustedMaxRequestMinutes = Math.min(
+        requestableFromActual(overtimeApplicationWindowSeconds),
         floorToStepMinutes(actualOvertimeSeconds / CONFIG.minute)
       );
+      const rawMaxRequestMinutes = floorToStepMinutes(Math.max(0, unadjustedMaxRequestMinutes - adjustmentMinutes));
       const pmsWorkFloorRequestLimit = isOfficialHolidayWork
         ? rawMaxRequestMinutes
         : isTimedTraining
@@ -1941,8 +1940,7 @@
           : Math.max(0, roundedWorkMinutes - requestMinutes - outingAttendanceMinutes - educationMinutes);
       const requestApplicationMinutes = requestApplicationDurationMinutes(
         requestMinutes,
-        overtimeApplicationWindowSeconds,
-        adjustmentMinutes
+        overtimeApplicationWindowSeconds
       );
       const requestStartSeconds = requestMinutes > 0
         ? requestEndSeconds - requestApplicationMinutes * CONFIG.minute
