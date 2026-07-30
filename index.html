@@ -1012,7 +1012,7 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-29 15:34</span>
+          <span class="version-stamp">마지막 수정 2026-07-30 16:25</span>
         </div>
         <div class="subtitle">
           <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
@@ -2409,15 +2409,16 @@
       const monthlyStatus = Array.from({ length: projectCount }, (_, projectIndex) => {
         const work = monthlyResults.reduce((sum, result) => sum + workAllocations[projectIndex][result.index], 0);
         const attendance = assignedProjectTotal(monthlyResults, "attendanceMinutes", projectIndex);
-        const applied = work + attendance;
-        const diff = applied - monthlyTargets[projectIndex];
-        return `[프로젝트 ${projectIndex + 1}: ${formatMinutes(applied)}/${formatMinutes(monthlyTargets[projectIndex])}${diff === 0 ? "" : ` (${diff > 0 ? "+" : ""}${formatMinutes(diff)})`}]`;
+        const overtime = assignedProjectTotal(monthlyResults, "overtimePmsMinutes", projectIndex);
+        const special = assignedProjectTotal(monthlyResults, "specialMinutes", projectIndex);
+        const actual = work + attendance + overtime + special;
+        return `[프로젝트 ${projectIndex + 1}: ${formatMinutes(monthlyTargets[projectIndex])}/${formatMinutes(actual)}]`;
       }).join(" ");
 
       pmsFootEl.innerHTML = `
         <tr>
-          <td class="pms-project-head">월간 공수 배분</td>
-          <td class="pms-date-cell" colspan="7">근무+근태: ${monthlyStatus || "월간 배분 대상이 없습니다."}</td>
+          <td class="pms-project-head">공수 합계 요약</td>
+          <td class="pms-date-cell" colspan="7">계획공수/실적공수: ${monthlyStatus || "월간 배분 대상이 없습니다."}</td>
           <td class="pms-total-cell"></td>
         </tr>
       `;
