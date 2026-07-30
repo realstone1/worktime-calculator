@@ -259,6 +259,28 @@
       color: #fff;
     }
 
+    .allocation-toggle {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 4px;
+    }
+
+    .allocation-mode-button {
+      height: 29px;
+      padding: 0 10px;
+      border-color: #b8c3d1;
+      background: #fff;
+      color: #526173;
+      font-size: 12px;
+    }
+
+    .allocation-mode-button.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: #fff;
+    }
+
     .tab-panel.hidden {
       display: none;
     }
@@ -405,6 +427,24 @@
     .th-help:hover::before,
     .th-help:focus::before {
       transform: translateX(-50%);
+    }
+
+    .th-help.tooltip-up::after {
+      top: auto;
+      bottom: calc(100% + 7px);
+      transform: translate(-50%, 4px);
+    }
+
+    .th-help.tooltip-up::before {
+      top: auto;
+      bottom: calc(100% + 2px);
+      border-bottom-color: transparent;
+      border-top-color: #1f2933;
+    }
+
+    .th-help.tooltip-up:hover::after,
+    .th-help.tooltip-up:focus::after {
+      transform: translate(-50%, 0);
     }
 
     .th-unit {
@@ -1012,10 +1052,10 @@
       <div class="title-group">
         <div class="title-line">
           <h1>PMS Work Time & Overtime Planner</h1>
-          <span class="version-stamp">마지막 수정 2026-07-30 16:25</span>
+          <span class="version-stamp">마지막 수정 2026-07-31 00:09</span>
         </div>
         <div class="subtitle">
-          <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔근 신청 시간을 계산합니다.</span>
+          <span>HARU 근태 기준으로 PMS 입력 가능 공수와 잔업 신청 시간을 계산합니다.</span>
           <span>HARU 근태/주차별출퇴근현황에서 인정 출근시간, 인정 퇴근시간, 비업무시간을 복사/붙여넣기 합니다.</span>
         </div>
       </div>
@@ -1031,13 +1071,17 @@
         </div>
         <button id="sampleButton" type="button">예시 입력</button>
         <button id="clearButton" type="button">초기화</button>
-        <button id="optimizeButton" type="button" aria-pressed="true">잔근 자동 최적화 ON</button>
+        <button id="optimizeButton" type="button" aria-pressed="true">잔업 자동 최적화 ON</button>
       </div>
     </header>
 
     <nav class="tabs" aria-label="보기 전환">
       <button class="tab-button active" type="button" data-tab="attendance">월간 근태 입력</button>
       <button class="tab-button" type="button" data-tab="pms">PMS 입력 계산</button>
+      <div class="allocation-toggle" aria-label="PMS 근무 배분 방식">
+        <button class="allocation-mode-button" type="button" data-allocation-mode="balanced" aria-pressed="false">균등 배분</button>
+        <button class="allocation-mode-button active" type="button" data-allocation-mode="daily" aria-pressed="true">일별 배분</button>
+      </div>
     </nav>
 
     <section id="attendancePanel" class="tab-panel table-shell" aria-label="월간 근무시간 계산표">
@@ -1071,15 +1115,15 @@
             <th><span class="th-title">인정<br>퇴근시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="HARU에서 조회한 인정 퇴근시간을 입력합니다. 자정 이후 새벽 퇴근은 24:00:00~29:59:59 같은 누적 시간이나 00:00:00~05:59:59 같은 일반 시각 모두 입력할 수 있습니다. 일반 시각으로 입력한 새벽 퇴근값은 계산 시 자동으로 24시간을 더합니다.">?</span></span></th>
             <th><span class="th-title">비업무<br>시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="근무 중 업무로 인정되지 않는 시간을 분 단위로 입력합니다. HARU에서 복사한 값이 1000 이상이면 뒤의 0 두 개를 제외해 분 단위로 환산합니다.">?</span></span></th>
             <th><span class="th-title">외출 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="외출 체크를 켠 날에 외출 시작시간과 종료시간을 10분 단위로 입력합니다. 외출 시간은 법정휴게 차감 없이 PMS 근무에서 빠지고 PMS 근태로 계산되며, 인정 출퇴근 범위를 벗어나면 경고 표시됩니다.">?</span></span></th>
-            <th><span class="th-title">체류시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="인정 퇴근시간에서 인정 출근시간, 비업무시간, 휴게시간을 뺀 전체 업무시간입니다. 잔근 시간도 포함합니다.">?</span></span></th>
+            <th><span class="th-title">체류시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="인정 퇴근시간에서 인정 출근시간, 비업무시간, 휴게시간을 뺀 전체 업무시간입니다. 잔업 시간도 포함합니다.">?</span></span></th>
             <th><span class="th-title">연장근무<br>실제 시간</span><span class="th-unit">[시:분:초] <span class="th-help" tabindex="0" data-help="출근일은 인정 출퇴근 간격이 9시간을 넘는 부분이 출발점입니다. 간접근무가 있는 날은 직접 근무 기준 시간과 그 구간의 휴게시간을 뺀 나머지입니다. 반차는 4시간 30분, 반반차는 6시간 30분을 넘는 부분이 출발점입니다.">?</span></span></th>
             <th><span class="th-title">연장근무<br>보정</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="이미 신청한 연장근무가 계산 결과보다 작거나 다르거나 수동 시뮬레이션이 필요한 경우, 연장근무 인정 시간에서 차감할 시간을 입력합니다.">?</span></span></th>
             <th><span class="th-title">연장근무<br>조정</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="자동 최적화로 줄어든 연장근무 인정 시간입니다. 먼저 주 720분 한도 안에서 연장근무 인정 합계를 최대화하고, 한도 초과분은 연장근무 시간이 큰 날을 최대한 보존하도록 연장근무 시간이 적은 날부터 우선 차감합니다. 이후 PMS 공수 부족이 남으면 부족 해소에 효과적인 순서로 추가 차감합니다.">?</span></span></th>
-            <th><span class="th-title">연장근무<br>인정 시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="최종 연장근무 인정 시간입니다. 실제 연장근무 시간에서 연장근무 보정을 먼저 차감하고, 잔근 자동 최적화 시 주 720분 한도와 PMS 공수 조건에 따른 연장근무 조정을 반영합니다. 인정 후 PMS 근무+근태+간접근무가 480분 이상 남도록 제한하며, 이후 10분 단위, 최소 1시간, 법정 휴게시간 차감을 적용합니다.">?</span></span></th>
-            <th><span class="th-title">연장근무<br>시작 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="잔근 인정 시간과 법정 휴게시간 차감을 기준으로 연장근무 종료 시간에서 역산한 시작 시각입니다.">?</span></span></th>
+            <th><span class="th-title">연장근무<br>인정 시간</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="최종 연장근무 인정 시간입니다. 실제 연장근무 시간에서 연장근무 보정을 먼저 차감하고, 잔업 자동 최적화 시 주 720분 한도와 PMS 공수 조건에 따른 연장근무 조정을 반영합니다. 인정 후 PMS 근무+근태+간접근무가 480분 이상 남도록 제한하며, 이후 10분 단위, 최소 1시간, 법정 휴게시간 차감을 적용합니다.">?</span></span></th>
+            <th><span class="th-title">연장근무<br>시작 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="잔업 인정 시간과 법정 휴게시간 차감을 기준으로 연장근무 종료 시간에서 역산한 시작 시각입니다.">?</span></span></th>
             <th><span class="th-title">연장근무<br>종료 시간</span><span class="th-unit">[시:분] <span class="th-help" tabindex="0" data-help="인정 퇴근시간 이하에서 10분 단위로 내림한 연장근무 종료 시각입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>체류</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS 입력 기준 체류 합계입니다. PMS 근무, PMS 근태, PMS 간접 근무를 더한 값입니다.">?</span></span></th>
-            <th><span class="th-title">PMS<br>잔업</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 잔업으로 입력할 잔근 인정 시간입니다.">?</span></span></th>
+            <th><span class="th-title">PMS<br>잔업</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="PMS에 잔업으로 입력할 잔업 인정 시간입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>특근</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="휴일 특근으로 PMS에 입력할 인정 특근 시간입니다. 인정 출근시간은 다음 10분 단위로 올림하고 인정 퇴근시간은 10분 단위로 내린 신청 구간을 기준으로 계산합니다. 총 신청 구간이 4시간 30분 이상이어야 휴게 30분 차감 후 인정 240분을 받을 수 있고, 최대 인정 시간은 480분입니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>근태</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="출장 또는 외출처럼 PMS 근태 항목에 입력해야 하는 인정 시간입니다. 외출 체크가 켜진 날은 외출 시간만큼 법정휴게 차감 없이 PMS 근무에서 빠지고 PMS 근태로 계산됩니다.">?</span></span></th>
             <th><span class="th-title">PMS<br>간접 근무</span><span class="th-unit">[분] <span class="th-help" tabindex="0" data-help="교육, 연차, 반차, 반반차처럼 PMS 간접 근무로 입력해야 하는 시간입니다. 교육(종일)과 연차는 480분, 교육(시간)은 입력한 교육 시간, 반차는 240분, 반반차는 120분으로 계산합니다.">?</span></span></th>
@@ -1093,7 +1137,7 @@
     <section id="pmsPanel" class="tab-panel table-shell pms-shell hidden" aria-label="PMS 입력 계산표">
       <div class="section-title">
         <h2>PMS 입력 계산</h2>
-        <span>월간 참여율 기준으로 PMS 근무를 배분하고, 날짜별 근무/잔근/특근/근태 입력값을 한 번에 확인합니다. 월 밖 날짜는 월간 참여율 집계에서 제외합니다.</span>
+        <span>월간 참여율 기준으로 PMS 근무를 배분하고, 날짜별 근무/잔업/특근/근태 입력값을 한 번에 확인합니다. 월 밖 날짜는 월간 참여율 집계에서 제외합니다.</span>
       </div>
       <table class="pms-table">
         <thead id="pmsHead"></thead>
@@ -1124,27 +1168,29 @@
           <ul>
             <li>주간 표준 근무 시간은 휴일을 제외한 평일 수 × 480분입니다.</li>
             <li>교육(종일)과 연차는 480분, 교육(시간)은 입력한 교육 시간, 반차는 240분, 반반차는 120분을 PMS 간접근무로 계산합니다.</li>
-            <li>교육(종일)은 체류 시간 중 교육 8시간과 법정휴게 1시간을 먼저 제외하고 나머지 시간만 잔근 신청 대상으로 봅니다.</li>
-            <li>교육(종일)의 PMS 근무는 0분이며, 교육과 잔근을 제외하고 남는 시간은 PMS 근무로 배분하지 않습니다.</li>
+            <li>교육(종일)은 체류 시간 중 교육 8시간과 법정휴게 1시간을 먼저 제외하고 나머지 시간만 잔업 신청 대상으로 봅니다.</li>
+            <li>교육(종일)의 PMS 근무는 0분이며, 교육과 잔업을 제외하고 남는 시간은 PMS 근무로 배분하지 않습니다.</li>
             <li>교육(시간)은 교육 시간만 PMS 근무에서 빼서 간접근무로 옮기고, 나머지 시간은 기존 PMS 근무 계산에 남깁니다.</li>
             <li>출장은 하루 480분 근무로 고정하고 PMS 근태에 480분을 반영합니다.</li>
           </ul>
         </section>
         <section class="rules-section">
-          <h3>잔근과 특근</h3>
+          <h3>잔업과 특근</h3>
           <ul>
-            <li>평일 잔근은 10분 단위로 신청하며 최소 60분, 최대 인정 잔근은 하루 360분입니다.</li>
-            <li>주간 잔근 인정 합계는 최대 720분입니다. 자동 최적화가 켜져 있으면 한도와 PMS 공수 조건을 함께 반영합니다.</li>
-            <li>잔근 인정 후 PMS 근무+근태+간접근무가 하루 480분 이상 남도록 제한합니다.</li>
+            <li>평일 잔업은 10분 단위로 신청하며 최소 60분, 최대 인정 잔업은 하루 360분입니다.</li>
+            <li>주간 잔업 인정 합계는 최대 720분입니다. 자동 최적화가 켜져 있으면 한도와 PMS 공수 조건을 함께 반영합니다.</li>
+            <li>잔업 인정 후 해당 날짜의 PMS 근무+근태+간접근무 합계가 하루 480분 이상이 되도록 제한합니다.</li>
             <li>특근은 휴일에 적용하며 신청 구간이 4시간 30분 이상일 때 최소 240분, 최대 480분까지 인정합니다.</li>
           </ul>
         </section>
         <section class="rules-section">
           <h3>PMS 배분</h3>
           <ul>
-            <li>PMS 근태, 잔근, 특근은 해당 날짜에 체크된 프로젝트 하나에 전체 배정됩니다.</li>
+            <li>PMS 근태, 잔업, 특근은 해당 날짜에 체크된 프로젝트 하나에 전체 배정됩니다.</li>
             <li>PMS 근무는 월간 참여율 목표에 맞춰 배분하되, 주간 공수 달성 확인에는 월 밖 날짜도 포함합니다.</li>
+            <li>주간 목표를 이미 달성한 주에는 PMS 근무를 추가 배분하지 않고, 부족한 주에만 필요한 만큼 배분합니다. 균등 배분은 부족분을 날짜와 프로젝트에 고르게 나누고, 일별 배분은 가능한 한 하루 공수를 한 프로젝트에 몰아 배정한 뒤 월간 참여율 보정을 위해 필요한 만큼만 그달의 마지막 근무일부터 하루씩 앞으로 이동하며 분할 조정합니다.</li>
             <li>월간 프로젝트 참여율 배분 계산에는 선택한 월 밖 날짜를 제외합니다.</li>
+            <li>공수 합계 요약의 계획공수는 프로젝트 참여율 기준 목표이고, 실적공수는 회사 PMS 기준처럼 근무, 근태, 잔업, 특근을 합산한 값입니다.</li>
           </ul>
         </section>
       </div>
@@ -1188,6 +1234,7 @@
       days: [],
       targetMonth: "",
       activeTab: "attendance",
+      allocationMode: "daily",
       projectCount: 2,
       projectRates: [20, 80],
       pmsAssignments: {
@@ -1217,6 +1264,7 @@
     const rulesButton = document.querySelector("#rulesButton");
     const rulesModal = document.querySelector("#rulesModal");
     const rulesCloseButton = document.querySelector("#rulesCloseButton");
+    const allocationModeButtons = [...document.querySelectorAll("[data-allocation-mode]")];
     const outingTimePickerEl = document.createElement("div");
     let activeOutingTimePicker = null;
     const workTableColumns = [...workTableEl.querySelectorAll("col")];
@@ -1394,10 +1442,13 @@
 
     function syncPmsAssignments() {
       Object.values(state.pmsAssignments).forEach((assignments) => {
-        while (assignments.length < state.days.length) assignments.push(0);
+        const defaultProjectIndex = Math.max(0, state.projectCount - 1);
+        while (assignments.length < state.days.length) assignments.push(defaultProjectIndex);
         if (assignments.length > state.days.length) assignments.length = state.days.length;
         for (let index = 0; index < state.days.length; index += 1) {
-          assignments[index] = Math.max(0, Math.min(state.projectCount - 1, Number(assignments[index]) || 0));
+          const current = assignments[index];
+          const normalized = current == null || current === "" ? defaultProjectIndex : Number(current);
+          assignments[index] = Math.max(0, Math.min(state.projectCount - 1, Number.isFinite(normalized) ? normalized : defaultProjectIndex));
         }
       });
     }
@@ -1444,7 +1495,7 @@
       ));
     }
 
-    function buildMonthlyWorkAllocations(weeks, projectCount) {
+    function buildBalancedMonthlyWorkAllocations(weeks, projectCount) {
       const results = weeks.flatMap((week) => week.days);
       const allocations = Array.from({ length: projectCount }, () => Array(state.days.length).fill(0));
       const monthlyResults = results.filter(isInTargetMonthResult);
@@ -1458,62 +1509,11 @@
         minutes: result.pmsMinutes,
         current: result.attendanceMinutes + result.indirectWorkMinutes
       }));
-      let totalRemaining = projectRemaining.reduce((sum, minutes) => sum + minutes, 0);
+      fillWeeklyWorkShortages(weeks, projectCount, allocations, dailyRemaining, projectRemaining);
+      return allocations;
+    }
 
-      function pickDay() {
-        const candidates = dailyRemaining
-          .map((item, dayOffset) => ({ ...item, dayOffset }))
-          .filter((item) => item.minutes > 0);
-        const underRegular = candidates.filter((item) => item.current < CONFIG.regularMinutes);
-        const pool = underRegular.length ? underRegular : candidates;
-        if (!pool.length) return -1;
-        pool.sort((a, b) => {
-          const inMonthDiff = Number(isInTargetMonthResult(b.result)) - Number(isInTargetMonthResult(a.result));
-          if (inMonthDiff !== 0) return inMonthDiff;
-          const currentDiff = a.current - b.current;
-          if (currentDiff !== 0) return currentDiff;
-          const capacityDiff = b.minutes - a.minutes;
-          if (capacityDiff !== 0) return capacityDiff;
-          return a.result.index - b.result.index;
-        });
-        return pool[0].dayOffset;
-      }
-
-      function pickProject(result) {
-        const inTargetMonth = isInTargetMonthResult(result);
-        const candidates = projectRemaining
-          .map((minutes, projectIndex) => ({ projectIndex, minutes }))
-          .filter((item) => inTargetMonth ? item.minutes > 0 : true);
-        if (!candidates.length) return -1;
-        candidates.sort((a, b) => {
-          if (!inTargetMonth) {
-            const rateDiff = (state.projectRates[a.projectIndex] ?? 0) - (state.projectRates[b.projectIndex] ?? 0);
-            if (rateDiff !== 0) return rateDiff;
-          }
-          const rateDiff = (state.projectRates[a.projectIndex] ?? 0) - (state.projectRates[b.projectIndex] ?? 0);
-          if (rateDiff !== 0) return rateDiff;
-          const dayLoadDiff = allocations[a.projectIndex][result.index] - allocations[b.projectIndex][result.index];
-          if (dayLoadDiff !== 0) return dayLoadDiff;
-          const remainingDiff = b.minutes - a.minutes;
-          if (remainingDiff !== 0) return remainingDiff;
-          return a.projectIndex - b.projectIndex;
-        });
-        return candidates[0].projectIndex;
-      }
-
-      while (totalRemaining > 0) {
-        const dayOffset = pickDay();
-        if (dayOffset < 0) break;
-        const day = dailyRemaining[dayOffset];
-        const projectIndex = pickProject(day.result);
-        if (projectIndex < 0) break;
-        allocations[projectIndex][day.result.index] += 1;
-        if (isInTargetMonthResult(day.result)) projectRemaining[projectIndex] -= 1;
-        day.minutes -= 1;
-        day.current += 1;
-        totalRemaining -= 1;
-      }
-
+    function fillWeeklyWorkShortages(weeks, projectCount, allocations, dailyRemaining, projectRemaining = null) {
       function allocatedWorkForResult(result) {
         return allocations.reduce((sum, projectAllocations) => sum + projectAllocations[result.index], 0);
       }
@@ -1523,15 +1523,21 @@
       }
 
       function pickFillProject(result) {
+        const inTargetMonth = isInTargetMonthResult(result);
         const candidates = Array.from({ length: projectCount }, (_, projectIndex) => ({
           projectIndex,
           dayLoad: allocations[projectIndex][result.index],
-          rate: state.projectRates[projectIndex] ?? 0
+          rate: state.projectRates[projectIndex] ?? 0,
+          remaining: projectRemaining?.[projectIndex] ?? 0
         }));
         candidates.sort((a, b) => {
+          if (projectRemaining && inTargetMonth) {
+            const remainingDiff = b.remaining - a.remaining;
+            if (remainingDiff !== 0) return remainingDiff;
+          }
           const dayLoadDiff = a.dayLoad - b.dayLoad;
           if (dayLoadDiff !== 0) return dayLoadDiff;
-          const rateDiff = a.rate - b.rate;
+          const rateDiff = projectRemaining && inTargetMonth ? b.rate - a.rate : a.rate - b.rate;
           if (rateDiff !== 0) return rateDiff;
           return a.projectIndex - b.projectIndex;
         });
@@ -1539,6 +1545,25 @@
       }
 
       weeks.forEach((week) => {
+        week.days.forEach((result) => {
+          if (result.overtimePmsMinutes <= 0) return;
+          const item = dailyRemaining.find((day) => day.result.index === result.index);
+          if (!item || item.minutes <= 0) return;
+          let dayShortage = Math.max(0, CONFIG.regularMinutes - (
+            allocatedWorkForResult(result) + assignedAttendanceForResult(result) + result.indirectWorkMinutes
+          ));
+          while (dayShortage > 0 && item.minutes > 0) {
+            const projectIndex = pickFillProject(result);
+            allocations[projectIndex][result.index] += 1;
+            if (projectRemaining && isInTargetMonthResult(result)) {
+              projectRemaining[projectIndex] -= 1;
+            }
+            item.minutes -= 1;
+            item.current += 1;
+            dayShortage -= 1;
+          }
+        });
+
         let weekApplied = week.days.reduce((sum, result) => (
           sum + allocatedWorkForResult(result) + assignedAttendanceForResult(result) + result.indirectWorkMinutes
         ), 0);
@@ -1569,6 +1594,9 @@
           }
           const projectIndex = pickFillProject(day.result);
           allocations[projectIndex][day.result.index] += 1;
+          if (projectRemaining && isInTargetMonthResult(day.result)) {
+            projectRemaining[projectIndex] -= 1;
+          }
           day.item.minutes -= 1;
           day.item.current += 1;
           day.available -= 1;
@@ -1576,8 +1604,181 @@
           if (day.available <= 0) fillDays.shift();
         }
       });
+    }
+
+    function buildDailyMonthlyWorkAllocations(weeks, projectCount) {
+      const results = weeks.flatMap((week) => week.days);
+      const allocations = Array.from({ length: projectCount }, () => Array(state.days.length).fill(0));
+      const monthlyResults = results.filter(isInTargetMonthResult);
+      const projectTargets = monthlyProjectTargets(weeks, projectCount);
+      const projectAssigned = Array.from({ length: projectCount }, (_, projectIndex) => (
+        assignedProjectTotal(monthlyResults, "attendanceMinutes", projectIndex)
+      ));
+      const projectWorkTargets = projectTargets.map((target, projectIndex) => (
+        Math.max(0, target - projectAssigned[projectIndex])
+      ));
+      const projectWorkAssigned = Array(projectCount).fill(0);
+
+      function projectNeed(projectIndex) {
+        return projectWorkTargets[projectIndex] - projectWorkAssigned[projectIndex];
+      }
+
+      function pickWholeDayProject(result) {
+        if (!isInTargetMonthResult(result)) {
+          const outMonthCandidates = Array.from({ length: projectCount }, (_, projectIndex) => ({
+            projectIndex,
+            rate: state.projectRates[projectIndex] ?? 0,
+            dayLoad: allocations[projectIndex][result.index]
+          }));
+          outMonthCandidates.sort((a, b) => {
+            const dayLoadDiff = a.dayLoad - b.dayLoad;
+            if (dayLoadDiff !== 0) return dayLoadDiff;
+            const rateDiff = a.rate - b.rate;
+            if (rateDiff !== 0) return rateDiff;
+            return a.projectIndex - b.projectIndex;
+          });
+          return outMonthCandidates[0]?.projectIndex ?? 0;
+        }
+        const candidates = Array.from({ length: projectCount }, (_, projectIndex) => ({
+          projectIndex,
+          need: projectNeed(projectIndex),
+          rate: state.projectRates[projectIndex] ?? 0
+        }));
+        candidates.sort((a, b) => {
+          const needDiff = b.need - a.need;
+          if (needDiff !== 0) return needDiff;
+          const rateDiff = b.rate - a.rate;
+          if (rateDiff !== 0) return rateDiff;
+          return a.projectIndex - b.projectIndex;
+        });
+        return candidates[0]?.projectIndex ?? 0;
+      }
+
+      const dailyRemaining = results.map((result) => ({
+        result,
+        minutes: result.pmsMinutes,
+        current: result.attendanceMinutes + result.indirectWorkMinutes
+      }));
+
+      function allocatedWorkForResult(result) {
+        return allocations.reduce((sum, projectAllocations) => sum + projectAllocations[result.index], 0);
+      }
+
+      function assignedAttendanceForResult(result) {
+        return state.pmsAssignments.attendanceMinutes[result.index] != null ? result.attendanceMinutes : 0;
+      }
+
+      weeks.forEach((week) => {
+        week.days.forEach((result) => {
+          if (result.overtimePmsMinutes <= 0) return;
+          const item = dailyRemaining.find((day) => day.result.index === result.index);
+          if (!item || item.minutes <= 0) return;
+          const dayShortage = Math.max(0, CONFIG.regularMinutes - (
+            allocatedWorkForResult(result) + assignedAttendanceForResult(result) + result.indirectWorkMinutes
+          ));
+          const assignMinutes = Math.min(dayShortage, item.minutes);
+          if (assignMinutes <= 0) return;
+          const projectIndex = pickWholeDayProject(result);
+          allocations[projectIndex][result.index] += assignMinutes;
+          if (isInTargetMonthResult(result)) {
+            projectWorkAssigned[projectIndex] += assignMinutes;
+          }
+          item.minutes -= assignMinutes;
+          item.current += assignMinutes;
+        });
+
+        let weekApplied = week.days.reduce((sum, result) => (
+          sum + allocatedWorkForResult(result) + assignedAttendanceForResult(result) + result.indirectWorkMinutes
+        ), 0);
+        let weekShortage = Math.max(0, week.targetMinutes - weekApplied);
+        if (weekShortage <= 0) return;
+
+        const fillDays = week.days.map((result) => {
+          const item = dailyRemaining.find((day) => day.result.index === result.index);
+          return {
+            result,
+            item,
+            available: item?.minutes || 0
+          };
+        }).filter((day) => day.available > 0);
+
+        while (weekShortage > 0 && fillDays.length) {
+          fillDays.sort((a, b) => {
+            const currentDiff = (a.item?.current || 0) - (b.item?.current || 0);
+            if (currentDiff !== 0) return currentDiff;
+            const inMonthDiff = Number(isInTargetMonthResult(b.result)) - Number(isInTargetMonthResult(a.result));
+            if (inMonthDiff !== 0) return inMonthDiff;
+            return a.result.index - b.result.index;
+          });
+          const day = fillDays[0];
+          if (!day.item || day.item.minutes <= 0) {
+            fillDays.shift();
+            continue;
+          }
+          const projectIndex = pickWholeDayProject(day.result);
+          const assignMinutes = Math.min(day.item.minutes, weekShortage);
+          allocations[projectIndex][day.result.index] += assignMinutes;
+          if (isInTargetMonthResult(day.result)) {
+            projectWorkAssigned[projectIndex] += assignMinutes;
+          }
+          day.item.minutes -= assignMinutes;
+          day.item.current += assignMinutes;
+          day.available -= assignMinutes;
+          weekShortage -= assignMinutes;
+          if (day.available <= 0) fillDays.shift();
+        }
+      });
+
+      function findProjectWithOverage() {
+        return projectWorkAssigned
+          .map((minutes, projectIndex) => ({
+            projectIndex,
+            overage: minutes - projectWorkTargets[projectIndex]
+          }))
+          .filter((item) => item.overage > 0)
+          .sort((a, b) => b.overage - a.overage || a.projectIndex - b.projectIndex)[0]?.projectIndex ?? -1;
+      }
+
+      function findProjectWithShortage() {
+        return projectWorkAssigned
+          .map((minutes, projectIndex) => ({
+            projectIndex,
+            shortage: projectWorkTargets[projectIndex] - minutes
+          }))
+          .filter((item) => item.shortage > 0)
+          .sort((a, b) => b.shortage - a.shortage || a.projectIndex - b.projectIndex)[0]?.projectIndex ?? -1;
+      }
+
+      const reverseMonthlyResults = [...monthlyResults]
+        .filter((result) => result.pmsMinutes > 0)
+        .sort((a, b) => b.index - a.index);
+
+      while (true) {
+        const overProject = findProjectWithOverage();
+        const underProject = findProjectWithShortage();
+        if (overProject < 0 || underProject < 0) break;
+        const moveDay = reverseMonthlyResults.find((result) => allocations[overProject][result.index] > 0);
+        if (!moveDay) break;
+        const moveMinutes = Math.min(
+          allocations[overProject][moveDay.index],
+          projectWorkAssigned[overProject] - projectWorkTargets[overProject],
+          projectWorkTargets[underProject] - projectWorkAssigned[underProject]
+        );
+        if (moveMinutes <= 0) break;
+        allocations[overProject][moveDay.index] -= moveMinutes;
+        allocations[underProject][moveDay.index] += moveMinutes;
+        projectWorkAssigned[overProject] -= moveMinutes;
+        projectWorkAssigned[underProject] += moveMinutes;
+      }
 
       return allocations;
+    }
+
+    function buildMonthlyWorkAllocations(weeks, projectCount) {
+      if (state.allocationMode === "daily") {
+        return buildDailyMonthlyWorkAllocations(weeks, projectCount);
+      }
+      return buildBalancedMonthlyWorkAllocations(weeks, projectCount);
     }
 
     function roundPmsMinutes(seconds) {
@@ -1958,9 +2159,9 @@
       base.overtimePmsMinutes = requestMinutes;
       base.attendanceMinutes = outingAttendanceMinutes;
       base.shortageImpactMinutes = maxRequestMinutes - requestMinutes;
-      if (isOfficialHolidayWork) note.push("공휴일 근무는 잔근으로 계산");
+      if (isOfficialHolidayWork) note.push("공휴일 근무는 잔업으로 계산");
       if (outingAttendanceMinutes > 0) note.push(`외출 근태 ${outingAttendanceMinutes}분`);
-      if (isFullDayTraining) note.push("교육/잔근 제외 잔여 시간은 PMS 근무 미배분");
+      if (isFullDayTraining) note.push("교육/잔업 제외 잔여 시간은 PMS 근무 미배분");
       if (indirectWorkMinutes > 0) note.push(`${day.workType} 간접 근무 ${indirectWorkMinutes}분`);
       return base;
     }
@@ -2285,7 +2486,7 @@
       pmsHeadEl.innerHTML = "";
 
       const assignKinds = [
-        { key: "overtimePmsMinutes", label: "잔근" },
+        { key: "overtimePmsMinutes", label: "잔업" },
         { key: "specialMinutes", label: "특근" },
         { key: "attendanceMinutes", label: "근태" }
       ];
@@ -2389,7 +2590,7 @@
             <td class="pms-total-cell">
               <div class="pms-combo">
                 <div class="pms-combo-line"><span class="pms-combo-label">근무</span><span class="pms-combo-value">${formatMinutes(workTotal)}</span></div>
-                <div class="pms-combo-line"><span class="pms-combo-label">잔근</span><span class="pms-combo-value">${formatMinutes(assignTotals.overtimePmsMinutes)}</span></div>
+                <div class="pms-combo-line"><span class="pms-combo-label">잔업</span><span class="pms-combo-value">${formatMinutes(assignTotals.overtimePmsMinutes)}</span></div>
                 <div class="pms-combo-line"><span class="pms-combo-label">특근</span><span class="pms-combo-value">${formatMinutes(assignTotals.specialMinutes)}</span></div>
                 <div class="pms-combo-line"><span class="pms-combo-label">근태</span><span class="pms-combo-value">${formatMinutes(assignTotals.attendanceMinutes)}</span></div>
               </div>
@@ -2418,7 +2619,11 @@
       pmsFootEl.innerHTML = `
         <tr>
           <td class="pms-project-head">공수 합계 요약</td>
-          <td class="pms-date-cell" colspan="7">계획공수/실적공수: ${monthlyStatus || "월간 배분 대상이 없습니다."}</td>
+          <td class="pms-date-cell" colspan="7">
+            계획공수/실적공수:
+            <span class="th-help tooltip-up" tabindex="0" data-help="계획공수는 월간 프로젝트 참여율 기준 목표입니다. 실적공수는 회사 PMS 기준에 맞춰 근무, 근태, 잔업, 특근을 합산한 값입니다.">?</span>
+            ${monthlyStatus || "월간 배분 대상이 없습니다."}
+          </td>
           <td class="pms-total-cell"></td>
         </tr>
       `;
@@ -2435,16 +2640,17 @@
       }
 
       addStatus(`프로젝트 참여율 합계 ${totalRate}%`, totalRate === 100 ? "good" : "warn");
-      addStatus(`잔근 자동 최적화 ${state.autoOptimizeEnabled ? "ON" : "OFF"}`, state.autoOptimizeEnabled ? "good" : "warn");
+      addStatus(`잔업 자동 최적화 ${state.autoOptimizeEnabled ? "ON" : "OFF"}`, state.autoOptimizeEnabled ? "good" : "warn");
+      addStatus(`PMS 근무 배분 ${state.allocationMode === "daily" ? "일별 배분" : "균등 배분"}`, "info");
       if (weeksWithShortage.length) {
         addStatus(`주간 PMS 공수 부족 ${weeksWithShortage.length}개 주`, "bad");
       } else {
         addStatus("주간 PMS 공수 부족 없음", "good");
       }
       if (weeksOverLimit.length) {
-        addStatus(`주 12시간 잔근 한도 초과 ${weeksOverLimit.length}개 주`, "bad");
+        addStatus(`주 12시간 잔업 한도 초과 ${weeksOverLimit.length}개 주`, "bad");
       } else {
-        addStatus("주 12시간 잔근 한도 이내", "good");
+        addStatus("주 12시간 잔업 한도 이내", "good");
       }
       if (state.holidayLoadStatus === "loading") {
         addStatus("공휴일 정보를 불러오는 중", "warn");
@@ -2471,13 +2677,22 @@
       renderRows(monthResult.weeks);
       renderPmsInputTable(monthResult.weeks);
       renderStatus(monthResult);
+      renderAllocationModeButtons();
       fitWorkTableToPanel();
     }
 
     function renderOptimizeButton() {
-      optimizeButton.textContent = `잔근 자동 최적화 ${state.autoOptimizeEnabled ? "ON" : "OFF"}`;
+      optimizeButton.textContent = `잔업 자동 최적화 ${state.autoOptimizeEnabled ? "ON" : "OFF"}`;
       optimizeButton.classList.toggle("primary", state.autoOptimizeEnabled);
       optimizeButton.setAttribute("aria-pressed", String(state.autoOptimizeEnabled));
+    }
+
+    function renderAllocationModeButtons() {
+      allocationModeButtons.forEach((button) => {
+        const isActive = button.dataset.allocationMode === state.allocationMode;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-pressed", String(isActive));
+      });
     }
 
     function openRulesModal() {
@@ -2582,15 +2797,9 @@
       const current = parseWorkdayTimeToSeconds(day[field]);
       if (current != null) return snapSecondsToTenMinutes(current);
       if (field === "outingEnd") {
-        const start = parseWorkdayTimeToSeconds(day.outingStart);
-        if (start != null) return Math.min(29 * CONFIG.hour + 50 * CONFIG.minute, start + 10 * CONFIG.minute);
-        const end = parseEndTimeToSeconds(day.end);
-        if (end != null) return snapSecondsToTenMinutes(end, "floor");
-        return 18 * CONFIG.hour;
+        return 16 * CONFIG.hour;
       }
-      const start = parseTimeToSeconds(day.start);
-      if (start != null) return snapSecondsToTenMinutes(start, "ceil");
-      return 9 * CONFIG.hour;
+      return 12 * CONFIG.hour;
     }
 
     function closeOutingTimePicker() {
@@ -2939,6 +3148,13 @@
         document.querySelector("#attendancePanel").classList.toggle("hidden", state.activeTab !== "attendance");
         document.querySelector("#pmsPanel").classList.toggle("hidden", state.activeTab !== "pms");
         fitWorkTableToPanel();
+      });
+    });
+
+    allocationModeButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        state.allocationMode = button.dataset.allocationMode === "daily" ? "daily" : "balanced";
+        render();
       });
     });
 
